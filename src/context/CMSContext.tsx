@@ -103,7 +103,7 @@ interface CMSContextType {
 
 const CMSContext = createContext<CMSContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'imran_cms_v1_data';
+const STORAGE_KEY = 'imran_cms_v2_data';
 
 export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [profile, setProfile] = useState<Profile>(() => {

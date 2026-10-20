@@ -26,7 +26,7 @@ export const initialProfile: Profile = {
   tagline: "Advancing Climate Action. Empowering the Next Generation.",
   heroHeadline: "Advancing Climate Action. Empowering the Next Generation.",
   heroSubheadline: "Climate leadership, environmental innovation, and youth-led solutions bridging grassroots vulnerability in Bangladesh with multilateral climate diplomacy.",
-  heroBgImage: "https://images.unsplash.com/photo-1511497584788-87676104235f?q=80&w=2000&auto=format&fit=crop", // Atmospheric misty forest/delta canopy
+  heroBgImage: "/cover.avif", // User authentic delegation photo
   bioShort: "Imran Hossain is a prominent climate leader, sustainability advocate, and environmental innovator from Bangladesh. As President of the Environmental Shapers Network (ESN), he leads youth-led climate resilience across 16+ districts, representing youth voices at COP27, COP28, and UNGA 79.",
   bioFull: [
     "Imran Hossain is an international climate leader, sustainability innovator, and social entrepreneur dedicated to building climate-resilient communities across the Global South.",
@@ -99,8 +99,8 @@ export const initialProfile: Profile = {
   instagram: "https://instagram.com/imran.climate",
   github: "https://github.com/imran-esn",
   cvUrl: "#download-profile",
-  portraitUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop",
-  secondaryPortraitUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop",
+  portraitUrl: "/cover.avif",
+  secondaryPortraitUrl: "/cover.avif",
   aboutImages: [
     {
       url: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
