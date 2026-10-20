@@ -78,105 +78,105 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
   return (
     <div className="min-h-screen bg-ivory-200 text-charcoal-800">
       
-      {/* 1. Hero Section: Upper Text & Glass Buttons with Big Delegation Cover Underneath */}
+      {/* 1. Hero Section: Big Cover Image with Overlaid Glass Text & Glass Buttons on the Upper Part */}
       {isSectionEnabled('hero') && (
-        <section className="pt-8 pb-16 md:pt-14 md:pb-24 border-b border-ivory-300/80 bg-gradient-to-b from-ivory-100 via-ivory-200 to-ivory-200">
-          <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <section className="relative overflow-hidden min-h-[660px] lg:min-h-[760px] flex flex-col justify-between py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-b border-ivory-300/80">
+          
+          {/* Big Delegation Background Image */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src={profile.heroBgImage || "/cover.avif"}
+              alt="Imran Hossain with CVF V20 Climate Delegation"
+              className="w-full h-full object-cover object-top md:object-center filter brightness-[0.88]"
+            />
+            {/* Elegant Atmospheric Scrim: Darker at the top so white glass text and buttons are ultra-crisp, but translucent so the delegates and signs are visible */}
+            <div className="absolute inset-0 bg-gradient-to-b from-forest-950/85 via-forest-950/45 to-forest-950/80 pointer-events-none"></div>
+          </div>
+
+          {/* Upper Section Overlaid DIRECTLY on the Image - Glass Effect without any opaque card */}
+          <div className="relative z-10 max-w-4xl mx-auto w-full text-center space-y-6 pt-4">
             
-            {/* Upper Hero Section: Headline, Tagline, Badges & Glass Buttons */}
-            <div className="max-w-4xl mx-auto text-center space-y-6">
-              
-              {/* Badges */}
-              <div className="inline-flex flex-wrap items-center justify-center gap-2.5">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-900 text-ivory-100 text-xs font-semibold tracking-wider uppercase shadow-sm">
-                  <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-                  <span>Climate Leadership · Policy · Innovation</span>
-                </div>
-
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md text-forest-900 text-xs font-medium border border-ivory-300 shadow-xs">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>UN Delegation · CVF / V20</span>
-                </div>
+            {/* Glass Badges */}
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-900/60 backdrop-blur-md text-ivory-100 text-xs font-semibold tracking-wider uppercase border border-white/20 shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                <span>Climate Leadership · Policy · Innovation</span>
               </div>
 
-              {/* Main Headline */}
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-forest-950 leading-[1.12] tracking-tight">
-                {profile.heroHeadline}
-              </h1>
-
-              {/* Subheadline */}
-              <p className="text-base sm:text-lg md:text-xl text-charcoal-700 leading-relaxed font-light max-w-3xl mx-auto">
-                {profile.heroSubheadline}
-              </p>
-
-              {/* Authority Tags */}
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <span className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/80 backdrop-blur-sm text-forest-900 border border-ivory-300 shadow-xs">
-                  UNFCCC COP27 & COP28 Delegate
-                </span>
-                <span className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/80 backdrop-blur-sm text-forest-900 border border-ivory-300 shadow-xs">
-                  UNGA 79 Envoy
-                </span>
-                <span className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white/80 backdrop-blur-sm text-forest-900 border border-ivory-300 shadow-xs">
-                  President, ESN
-                </span>
-                <span className="px-3.5 py-1.5 rounded-lg text-xs bg-gold-100/90 backdrop-blur-sm text-gold-900 border border-gold-300 font-semibold shadow-xs">
-                  Best Innovation Award
-                </span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-medium border border-white/25 shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>UN Delegation · CVF / V20</span>
               </div>
-
-              {/* Modern Glass Buttons */}
-              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-                <button
-                  onClick={() => navigate('/projects')}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-forest-900/95 hover:bg-forest-950 backdrop-blur-md text-ivory-100 font-semibold text-sm border border-gold-400/40 shadow-elevated transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  <span>Explore My Work</span>
-                  <ArrowUpRight className="w-4 h-4 text-gold-400" />
-                </button>
-
-                <button
-                  onClick={() => navigate('/contact')}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white/80 hover:bg-white backdrop-blur-md text-forest-950 font-semibold text-sm border border-forest-800/20 shadow-subtle transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  <span>Get in Touch</span>
-                </button>
-
-                <button
-                  onClick={() => navigate('/about')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-ivory-100/80 hover:bg-white/90 backdrop-blur-sm text-forest-900 font-medium text-sm border border-ivory-300 transition-all duration-200 cursor-pointer"
-                >
-                  <span>Read Biography</span>
-                  <ChevronRight className="w-4 h-4 text-forest-800" />
-                </button>
-              </div>
-
             </div>
 
-            {/* Big Hero Cover Under the Upper Content - 100% Uncropped & Visible */}
-            <div className="relative rounded-3xl overflow-hidden shadow-elevated border border-ivory-300 bg-forest-950 group">
-              <img
-                src={profile.heroBgImage || "/cover.avif"}
-                alt="Imran Hossain with CVF V20 Climate Delegation"
-                className="w-full h-auto object-contain max-h-[720px] mx-auto block group-hover:scale-[1.01] transition-transform duration-700"
-              />
-              
-              {/* Glass Badges Floating on the Cover */}
-              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
-                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-forest-950/85 backdrop-blur-md border border-white/20 text-ivory-100 text-xs shadow-lg pointer-events-auto">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="font-medium">UN Climate Negotiations · CVF & V20 Delegation</span>
-                </div>
+            {/* Main Headline - Glass Typography with subtle glow */}
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-[1.12] tracking-tight drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)]">
+              {profile.heroHeadline}
+            </h1>
 
-                <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-forest-950/85 backdrop-blur-md border border-white/20 text-ivory-200 text-xs shadow-lg pointer-events-auto">
-                  <span className="text-gold-300">Loss & Damage Frontline Advocacy</span>
-                  <span className="text-white/40">·</span>
-                  <span>COP27 & COP28</span>
-                </div>
-              </div>
+            {/* Subheadline */}
+            <p className="text-base sm:text-lg md:text-xl text-ivory-100/95 leading-relaxed font-light max-w-3xl mx-auto drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
+              {profile.heroSubheadline}
+            </p>
+
+            {/* Authority Glass Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <span className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/15 backdrop-blur-md text-white border border-white/25 shadow-md">
+                UNFCCC COP27 & COP28 Delegate
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/15 backdrop-blur-md text-white border border-white/25 shadow-md">
+                UNGA 79 Envoy
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/15 backdrop-blur-md text-white border border-white/25 shadow-md">
+                President, ESN
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full text-xs bg-gold-400/20 backdrop-blur-md text-gold-300 border border-gold-400/40 font-semibold shadow-md">
+                Best Innovation Award
+              </span>
+            </div>
+
+            {/* Glass Buttons (Overlaid on the image, interactive & beautiful glassmorphism) */}
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
+              <button
+                onClick={() => navigate('/projects')}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-forest-900/70 hover:bg-forest-900/90 backdrop-blur-md text-ivory-100 font-semibold text-sm border border-gold-400/50 shadow-elevated transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
+              >
+                <span>Explore My Work</span>
+                <ArrowUpRight className="w-4 h-4 text-gold-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </button>
+
+              <button
+                onClick={() => navigate('/contact')}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-semibold text-sm border border-white/40 shadow-elevated transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+              >
+                <span>Get in Touch</span>
+              </button>
+
+              <button
+                onClick={() => navigate('/about')}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-black/30 hover:bg-black/45 backdrop-blur-md text-ivory-200 hover:text-white font-medium text-sm border border-white/20 shadow-md transition-all duration-200 cursor-pointer"
+              >
+                <span>Read Biography</span>
+                <ChevronRight className="w-4 h-4 text-gold-300" />
+              </button>
             </div>
 
           </div>
+
+          {/* Bottom Floating Glass Bar on the Image */}
+          <div className="relative z-10 max-w-site mx-auto w-full pt-12 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest-950/75 backdrop-blur-md border border-white/20 text-ivory-100 text-xs shadow-lg pointer-events-auto">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="font-medium">UN Climate Negotiations · CVF & V20 Global Delegation</span>
+            </div>
+
+            <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-forest-950/75 backdrop-blur-md border border-white/20 text-ivory-200 text-xs shadow-lg pointer-events-auto">
+              <span className="text-gold-300">Loss & Damage Frontline Action</span>
+              <span className="text-white/40">·</span>
+              <span>COP27 & COP28</span>
+            </div>
+          </div>
+
         </section>
       )}
 
