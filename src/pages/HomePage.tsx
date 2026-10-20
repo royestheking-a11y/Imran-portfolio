@@ -95,7 +95,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                   <span className="px-3 py-1 rounded-md text-xs font-medium bg-ivory-300 text-forest-900 border border-ivory-400">
                     President, ESN
                   </span>
-                  <span className="px-3 py-1 rounded-md text-xs font-medium bg-gold-100 text-gold-700 border border-gold-300/60 font-semibold">
+                  <span className="px-3 py-1 rounded-md text-xs bg-gold-100 text-gold-700 border border-gold-300/60 font-semibold">
                     Best Innovation Award
                   </span>
                 </div>
