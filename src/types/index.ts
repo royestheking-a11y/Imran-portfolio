@@ -4,6 +4,7 @@ export interface Profile {
   tagline: string;
   heroHeadline: string;
   heroSubheadline: string;
+  heroBgImage: string;
   bioShort: string;
   bioFull: string[];
   mission: string;
@@ -26,6 +27,10 @@ export interface Profile {
   cvUrl: string;
   portraitUrl: string;
   secondaryPortraitUrl: string;
+  aboutImages: {
+    url: string;
+    caption: string;
+  }[];
 }
 
 export interface ImpactMetric {
@@ -53,12 +58,19 @@ export interface Experience {
   order: number;
 }
 
+export type GlobalCategory =
+  | 'UN Conference'
+  | 'Bilateral & Ministerial'
+  | 'Speaking & Keynote'
+  | 'Fellowship & Delegation'
+  | 'Media & Interview';
+
 export interface GlobalEngagement {
   id: string;
   slug: string;
   title: string;
   forum: string;
-  eventType: 'UN Climate Summit' | 'General Assembly' | 'Global Taskforce' | 'Youth Delegation';
+  category: GlobalCategory;
   year: number;
   dates: string;
   location: string;
@@ -68,6 +80,7 @@ export interface GlobalEngagement {
   image: string;
   badge: string;
   featured: boolean;
+  officialNarrative?: string;
 }
 
 export interface Project {
@@ -139,6 +152,7 @@ export interface MediaPublication {
   date: string;
   url: string;
   excerpt: string;
+  coverImage: string;
   tags: string[];
   featured: boolean;
 }

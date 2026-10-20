@@ -138,6 +138,33 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
           </div>
         </div>
 
+        {/* Documentary Photography in Action */}
+        <div>
+          <SectionHeader
+            badge="Field & Summits in Action"
+            title="Grassroots Mobilization Meets Multilateral Diplomacy"
+            subtitle="Photographic documentation spanning frontline vulnerable riverbanks across Bangladesh to international UN negotiation pavilions."
+            centered
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {(profile.aboutImages || []).map((img, idx) => (
+              <div key={idx} className="bg-white rounded-2xl overflow-hidden border border-ivory-300 shadow-sm group">
+                <div className="aspect-[16/11] overflow-hidden relative bg-forest-950">
+                  <img
+                    src={img.url}
+                    alt={img.caption}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-4 text-xs text-charcoal-700 font-medium">
+                  {img.caption}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Core Principles & Values */}
         <div>
           <SectionHeader

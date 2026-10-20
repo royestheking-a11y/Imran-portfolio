@@ -18,9 +18,14 @@ import {
   ExternalLink,
   ChevronRight,
   CheckCircle2,
-  Sliders
+  Sliders,
+  Filter,
+  Mic,
+  BookOpen,
+  FileText,
+  Radio
 } from 'lucide-react';
-import { GlobalEngagement, Project, Award as AwardType } from '../types';
+import { GlobalEngagement, Project, Award as AwardType, MediaPublication, GlobalCategory } from '../types';
 
 interface HomePageProps {
   navigate: (path: string) => void;
@@ -33,6 +38,10 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
   const [selectedEngagement, setSelectedEngagement] = useState<GlobalEngagement | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedAward, setSelectedAward] = useState<AwardType | null>(null);
+  const [selectedPublication, setSelectedPublication] = useState<MediaPublication | null>(null);
+
+  // Category filter for home global representations
+  const [repCategory, setRepCategory] = useState<string>('all');
 
   // Icon mapping helper
   const getMetricIcon = (iconName: string) => {
@@ -61,41 +70,59 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
     return sec ? sec.isEnabled : true;
   };
 
+  const filteredEngagements = engagements.filter(eng => {
+    if (repCategory === 'all') return true;
+    return eng.category === repCategory;
+  });
+
   return (
     <div className="min-h-screen bg-ivory-200 text-charcoal-800">
-      {/* 1. Hero Section */}
+      
+      {/* 1. Hero Section with Environmental Atmospheric Background Image */}
       {isSectionEnabled('hero') && (
-        <section className="relative overflow-hidden pt-8 pb-16 md:pt-16 md:pb-24 border-b border-ivory-300/80 bg-grain">
-          <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32 border-b border-ivory-300/80">
+          {/* Hero Background Image with Editorial Gradient Overlays */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src={profile.heroBgImage || "https://images.unsplash.com/photo-1511497584788-87676104235f?q=80&w=2000&auto=format&fit=crop"}
+              alt="Misty delta forest canopy background"
+              className="w-full h-full object-cover object-center filter brightness-[0.92] saturate-[0.85]"
+            />
+            {/* Soft Warm Ivory Gradient Overlays for High Legibility */}
+            <div className="absolute inset-0 bg-gradient-to-r from-ivory-200/95 via-ivory-200/88 to-ivory-200/70"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-ivory-200 via-transparent to-ivory-200/40"></div>
+          </div>
+
+          <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
               
               {/* Left Column: Editorial Headline & Bio Intro */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-forest-800 text-ivory-100 text-xs font-semibold tracking-wider uppercase shadow-sm">
-                  <span className="w-2 h-2 rounded-full bg-gold-400"></span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/90 text-ivory-100 text-xs font-semibold tracking-wider uppercase shadow-md backdrop-blur-sm border border-forest-700/60">
+                  <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
                   <span>Climate Leadership · Policy · Innovation</span>
                 </div>
 
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-forest-900 leading-[1.12] tracking-tight">
+                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-forest-950 leading-[1.12] tracking-tight">
                   {profile.heroHeadline}
                 </h1>
 
-                <p className="text-base sm:text-lg md:text-xl text-charcoal-700 leading-relaxed max-w-2xl font-light">
+                <p className="text-base sm:text-lg md:text-xl text-charcoal-800 leading-relaxed max-w-2xl font-light">
                   {profile.heroSubheadline}
                 </p>
 
                 {/* Authority Badges */}
                 <div className="flex flex-wrap gap-2.5 pt-2">
-                  <span className="px-3 py-1 rounded-md text-xs font-medium bg-ivory-300 text-forest-900 border border-ivory-400">
+                  <span className="px-3 py-1 rounded-md text-xs font-medium bg-white/90 backdrop-blur-sm text-forest-900 border border-ivory-400 shadow-sm">
                     UNFCCC COP27 & COP28 Delegate
                   </span>
-                  <span className="px-3 py-1 rounded-md text-xs font-medium bg-ivory-300 text-forest-900 border border-ivory-400">
+                  <span className="px-3 py-1 rounded-md text-xs font-medium bg-white/90 backdrop-blur-sm text-forest-900 border border-ivory-400 shadow-sm">
                     UNGA 79 Envoy
                   </span>
-                  <span className="px-3 py-1 rounded-md text-xs font-medium bg-ivory-300 text-forest-900 border border-ivory-400">
+                  <span className="px-3 py-1 rounded-md text-xs font-medium bg-white/90 backdrop-blur-sm text-forest-900 border border-ivory-400 shadow-sm">
                     President, ESN
                   </span>
-                  <span className="px-3 py-1 rounded-md text-xs bg-gold-100 text-gold-700 border border-gold-300/60 font-semibold">
+                  <span className="px-3 py-1 rounded-md text-xs bg-gold-100 text-gold-800 border border-gold-300 font-semibold shadow-sm">
                     Best Innovation Award
                   </span>
                 </div>
@@ -104,7 +131,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 <div className="flex flex-wrap items-center gap-4 pt-4">
                   <button
                     onClick={() => navigate('/projects')}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-forest-800 text-ivory-100 font-semibold text-sm hover:bg-forest-900 shadow-md hover:shadow-elevated transition-all"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-forest-800 text-ivory-100 font-semibold text-sm hover:bg-forest-900 shadow-elevated transition-all"
                   >
                     <span>Explore My Work</span>
                     <ArrowUpRight className="w-4 h-4 text-gold-400" />
@@ -112,14 +139,14 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
                   <button
                     onClick={() => navigate('/contact')}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-forest-800/30 text-forest-900 font-semibold text-sm hover:bg-ivory-100 shadow-sm transition-all"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/90 backdrop-blur-sm border border-forest-800/30 text-forest-900 font-semibold text-sm hover:bg-white shadow-sm transition-all"
                   >
                     <span>Get in Touch</span>
                   </button>
 
                   <button
                     onClick={() => navigate('/about')}
-                    className="inline-flex items-center gap-1.5 px-4 py-3.5 text-charcoal-600 font-medium text-sm hover:text-forest-900 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-3.5 text-charcoal-700 font-medium text-sm hover:text-forest-900 transition-colors"
                   >
                     <span>Read Biography</span>
                     <ChevronRight className="w-4 h-4" />
@@ -130,10 +157,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               {/* Right Column: Authentic Editorial Portrait Card */}
               <div className="lg:col-span-5 relative">
                 <div className="relative mx-auto max-w-md lg:max-w-none">
-                  {/* Subtle decorative background frame */}
-                  <div className="absolute -inset-3 bg-gradient-to-tr from-forest-800 to-sage-300 rounded-3xl opacity-20 filter blur-lg -z-10"></div>
+                  <div className="absolute -inset-3 bg-gradient-to-tr from-forest-800 to-gold-400 rounded-3xl opacity-25 filter blur-lg -z-10"></div>
                   
-                  <div className="bg-white p-3 rounded-2xl shadow-elevated border border-ivory-300 overflow-hidden group">
+                  <div className="bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-elevated border border-ivory-300 overflow-hidden group">
                     <div className="aspect-[4/5] rounded-xl overflow-hidden bg-forest-900 relative">
                       <img
                         src={profile.portraitUrl}
@@ -141,9 +167,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                         loading="eager"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-transparent to-transparent"></div>
                       
-                      {/* Overlay Caption on portrait */}
                       <div className="absolute bottom-4 left-4 right-4 text-white">
                         <div className="text-xs uppercase tracking-widest text-gold-300 font-semibold mb-0.5">
                           International Representative
@@ -157,7 +182,6 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                       </div>
                     </div>
 
-                    {/* Milestone pill below portrait */}
                     <div className="mt-3 py-2 px-3 bg-ivory-100 rounded-lg flex items-center justify-between text-xs text-charcoal-700 border border-ivory-300">
                       <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
@@ -215,10 +239,10 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </section>
       )}
 
-      {/* 3. About & Mission Section */}
+      {/* 3. About & Core Mission Section with Dedicated Imagery */}
       {isSectionEnabled('about') && (
         <section className="py-20 md:py-28 bg-white border-b border-ivory-300">
-          <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6 space-y-6">
                 <SectionHeader
@@ -236,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                   </p>
                 </div>
 
-                <div className="pt-2 flex items-center gap-4">
+                <div className="pt-2 flex flex-wrap items-center gap-4">
                   <button
                     onClick={() => navigate('/about')}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest-800 text-ivory-100 font-semibold text-sm hover:bg-forest-900 transition-colors shadow-sm"
@@ -254,25 +278,54 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 </div>
               </div>
 
-              {/* Right: Core Values Cards */}
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {profile.values.map((v, i) => (
-                  <div
-                    key={i}
-                    className="p-5 rounded-2xl bg-ivory-100 border border-ivory-300 hover:border-forest-700/30 transition-colors"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-forest-800 text-gold-300 font-mono text-xs font-bold flex items-center justify-center mb-3">
-                      0{i + 1}
+              {/* Right: Environmental & Fieldwork Photo Collage */}
+              <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+                <div className="space-y-4">
+                  <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/5] bg-forest-950 relative group">
+                    <img
+                      src={profile.aboutImages?.[0]?.url || "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop"}
+                      alt="UN Climate negotiations"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent flex items-end p-3 text-white text-xs">
+                      <span>UN Multilateral Plenary</span>
                     </div>
-                    <h4 className="font-serif text-lg text-forest-900 font-bold mb-1.5">
-                      {v.title}
-                    </h4>
-                    <p className="text-xs text-charcoal-600 leading-relaxed">
-                      {v.desc}
-                    </p>
                   </div>
-                ))}
+                </div>
+
+                <div className="space-y-4 pt-6">
+                  <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/5] bg-forest-950 relative group">
+                    <img
+                      src={profile.aboutImages?.[1]?.url || "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1000&auto=format&fit=crop"}
+                      alt="Fieldwork along coastal embankment"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent flex items-end p-3 text-white text-xs">
+                      <span>Frontline Delta Fieldwork</span>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </div>
+
+            {/* Core Values 4-Card Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-6 border-t border-ivory-200">
+              {profile.values.map((v, i) => (
+                <div
+                  key={i}
+                  className="p-6 rounded-2xl bg-ivory-100 border border-ivory-300 hover:border-forest-700/40 transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-forest-800 text-gold-300 font-mono text-xs font-bold flex items-center justify-center mb-3">
+                    0{i + 1}
+                  </div>
+                  <h4 className="font-serif text-lg text-forest-900 font-bold mb-1.5">
+                    {v.title}
+                  </h4>
+                  <p className="text-xs text-charcoal-600 leading-relaxed">
+                    {v.desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -319,20 +372,20 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </section>
       )}
 
-      {/* 5. Global Representation Showcase */}
+      {/* 5. Global Climate Representation — Complete Categorized Post Types with Images */}
       {isSectionEnabled('representation') && (
         <section className="py-20 md:py-28 bg-forest-950 text-ivory-100 border-b border-forest-900">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-forest-800 text-gold-300 border border-gold-400/30 mb-3">
-                  Multilateral Diplomacy
+                  Multilateral Diplomacy & Post Types
                 </span>
                 <h2 className="font-serif text-3xl md:text-5xl font-normal text-white">
                   Global Climate Representation
                 </h2>
                 <p className="text-sage-300 text-sm md:text-base mt-2 max-w-xl">
-                  Advocating for Loss & Damage finance, youth seats in negotiations, and legally binding environmental treaties.
+                  Verified interventions across UN Summits, bilateral meetings with world leaders, and keynotes worldwide.
                 </p>
               </div>
 
@@ -340,13 +393,38 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 onClick={() => navigate('/global-representation')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-ivory-100 text-sm font-semibold transition-colors border border-forest-700 self-start md:self-auto"
               >
-                <span>View All Engagements</span>
+                <span>View All 27 Engagements</span>
                 <ArrowUpRight className="w-4 h-4 text-gold-400" />
               </button>
             </div>
 
+            {/* Category / Post Type Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-forest-800/80 mb-8">
+              {[
+                { id: 'all', label: 'All Global Posts' },
+                { id: 'UN Conference', label: 'UN Conferences' },
+                { id: 'Bilateral & Ministerial', label: 'Bilateral & Ministerial' },
+                { id: 'Speaking & Keynote', label: 'Speaking & Keynotes' },
+                { id: 'Fellowship & Delegation', label: 'Fellowships & Delegations' },
+                { id: 'Media & Interview', label: 'Media Interviews' },
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setRepCategory(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                    repCategory === tab.id
+                      ? 'bg-gold-400 text-forest-950 font-bold shadow-sm'
+                      : 'bg-forest-900/80 text-sage-200 hover:bg-forest-800 border border-forest-800'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Post Type Grid with Imagery */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {engagements.slice(0, 4).map((eng) => (
+              {filteredEngagements.slice(0, 8).map((eng) => (
                 <div
                   key={eng.id}
                   onClick={() => setSelectedEngagement(eng)}
@@ -358,7 +436,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                       alt={eng.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 left-3 bg-forest-950/80 backdrop-blur-sm px-2.5 py-1 rounded text-[11px] font-bold text-gold-300 border border-gold-400/20">
+                    <div className="absolute top-3 left-3 bg-forest-950/85 backdrop-blur-sm px-2.5 py-1 rounded text-[10px] font-bold text-gold-300 border border-gold-400/20">
                       {eng.badge}
                     </div>
                   </div>
@@ -378,7 +456,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                     </div>
 
                     <div className="pt-3 border-t border-forest-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
-                      <span>Explore Dispatch</span>
+                      <span>Read Full Record</span>
                       <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
                   </div>
@@ -389,7 +467,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </section>
       )}
 
-      {/* 6. Selected Projects & Impact */}
+      {/* 6. Selected Projects with Rich Photography */}
       {isSectionEnabled('projects') && (
         <section className="py-20 md:py-28 bg-white border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
@@ -464,7 +542,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </section>
       )}
 
-      {/* 7. Awards & Fellowships Section */}
+      {/* 7. Awards & Recognition */}
       {isSectionEnabled('awards') && (
         <section className="py-20 md:py-28 bg-ivory-200 border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
@@ -528,7 +606,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </section>
       )}
 
-      {/* 8. Media & Insights Section */}
+      {/* 8. Media & Speeches Section with Photography Covers */}
       {isSectionEnabled('media') && (
         <section className="py-20 md:py-28 bg-white border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
@@ -543,43 +621,51 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 onClick={() => navigate('/media-publications')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-300 text-forest-900 text-sm font-semibold transition-colors border border-ivory-300 self-start md:self-auto"
               >
-                <span>All Publications</span>
+                <span>All Publications & Speeches</span>
                 <ArrowUpRight className="w-4 h-4 text-forest-800" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {publications.filter(p => p.featured).slice(0, 3).map((pub) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {publications.filter(p => p.featured).slice(0, 4).map((pub) => (
                 <div
                   key={pub.id}
-                  className="bg-ivory-100 p-6 rounded-2xl border border-ivory-300 hover:border-forest-700 transition-colors flex flex-col justify-between"
+                  onClick={() => setSelectedPublication(pub)}
+                  className="bg-ivory-100 rounded-2xl overflow-hidden border border-ivory-300 hover:border-forest-700 hover:shadow-elevated transition-luxury cursor-pointer flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs text-charcoal-500 mb-3">
-                      <span className="font-semibold px-2.5 py-0.5 rounded bg-sage-200 text-forest-900">
+                    {/* Media Image Cover */}
+                    <div className="aspect-[16/10] overflow-hidden relative bg-forest-950">
+                      <img
+                        src={pub.coverImage}
+                        alt={pub.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span className="absolute top-3 left-3 bg-forest-900/90 text-gold-300 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-sm border border-forest-700">
                         {pub.type}
                       </span>
-                      <span>{pub.date}</span>
                     </div>
 
-                    <h3 className="font-serif text-lg font-bold text-forest-900 mb-2 leading-snug">
-                      {pub.title}
-                    </h3>
+                    <div className="p-5">
+                      <div className="text-[11px] text-charcoal-500 font-mono mb-1">
+                        {pub.date} · {pub.publisher}
+                      </div>
 
-                    <p className="text-xs text-charcoal-600 leading-relaxed mb-4">
-                      {pub.excerpt}
-                    </p>
+                      <h3 className="font-serif text-lg font-bold text-forest-900 mb-2 leading-snug group-hover:text-forest-700 transition-colors">
+                        {pub.title}
+                      </h3>
+
+                      <p className="text-xs text-charcoal-600 line-clamp-3 leading-relaxed">
+                        {pub.excerpt}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="pt-4 border-t border-ivory-300 flex items-center justify-between text-xs">
-                    <span className="text-charcoal-500 font-medium">{pub.publisher}</span>
-                    <button
-                      onClick={() => navigate('/media-publications')}
-                      className="font-semibold text-forest-800 hover:underline flex items-center gap-1"
-                    >
-                      <span>Read More</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="p-5 pt-0">
+                    <div className="pt-3 border-t border-ivory-300 flex items-center justify-between text-xs text-forest-800 font-semibold">
+                      <span>Read Dispatch</span>
+                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
                   </div>
                 </div>
               ))}
@@ -624,7 +710,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </section>
       )}
 
-      {/* Modals for Details */}
+      {/* Detail Modals */}
       {selectedEngagement && (
         <Modal
           isOpen={!!selectedEngagement}
@@ -641,7 +727,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 bg-ivory-100 rounded-xl text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-ivory-100 rounded-xl text-xs">
+              <div>
+                <span className="text-charcoal-500 block">Category</span>
+                <span className="font-bold text-forest-900">{selectedEngagement.category}</span>
+              </div>
               <div>
                 <span className="text-charcoal-500 block">Forum</span>
                 <span className="font-bold text-forest-900">{selectedEngagement.forum}</span>
@@ -656,22 +746,33 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               </div>
             </div>
 
-            <div>
-              <h4 className="font-serif text-lg font-bold text-forest-900 mb-2">Executive Summary</h4>
-              <p className="text-sm leading-relaxed text-charcoal-700">{selectedEngagement.summary}</p>
-            </div>
+            {selectedEngagement.officialNarrative ? (
+              <div>
+                <h4 className="font-serif text-lg font-bold text-forest-900 mb-2">Official Statement & Narrative</h4>
+                <div className="text-sm leading-relaxed text-charcoal-700 space-y-3 whitespace-pre-line">
+                  {selectedEngagement.officialNarrative}
+                </div>
+              </div>
+            ) : (
+              <div>
+                <h4 className="font-serif text-lg font-bold text-forest-900 mb-2">Executive Summary</h4>
+                <p className="text-sm leading-relaxed text-charcoal-700">{selectedEngagement.summary}</p>
+              </div>
+            )}
 
-            <div>
-              <h4 className="font-serif text-lg font-bold text-forest-900 mb-3">Key Highlights & Outcomes</h4>
-              <ul className="space-y-2">
-                {selectedEngagement.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-charcoal-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {selectedEngagement.highlights && selectedEngagement.highlights.length > 0 && (
+              <div>
+                <h4 className="font-serif text-lg font-bold text-forest-900 mb-3">Key Highlights & Outcomes</h4>
+                <ul className="space-y-2">
+                  {selectedEngagement.highlights.map((h, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-charcoal-700">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </Modal>
       )}
@@ -781,6 +882,56 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           </div>
         </Modal>
       )}
+
+      {selectedPublication && (
+        <Modal
+          isOpen={!!selectedPublication}
+          onClose={() => setSelectedPublication(null)}
+          title={selectedPublication.title}
+          badge={selectedPublication.type}
+        >
+          <div className="space-y-6">
+            <div className="aspect-[16/9] rounded-xl overflow-hidden">
+              <img
+                src={selectedPublication.coverImage}
+                alt={selectedPublication.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 p-4 bg-ivory-100 rounded-xl text-xs">
+              <div>
+                <span className="text-charcoal-500 block">Publisher / Forum</span>
+                <span className="font-bold text-forest-900">{selectedPublication.publisher}</span>
+              </div>
+              <div>
+                <span className="text-charcoal-500 block">Publication Date</span>
+                <span className="font-bold text-forest-900">{selectedPublication.date}</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-serif text-lg font-bold text-forest-900 mb-2">Excerpt & Analysis</h4>
+              <p className="text-sm leading-relaxed text-charcoal-700">{selectedPublication.excerpt}</p>
+            </div>
+
+            <div className="pt-2">
+              <a
+                href={selectedPublication.url}
+                onClick={(e) => {
+                  e.preventDefault();
+                  alert("This document is archived in the verified research dossier.");
+                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest-800 text-ivory-100 text-xs font-semibold hover:bg-forest-900 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Access Original Article Archive</span>
+              </a>
+            </div>
+          </div>
+        </Modal>
+      )}
+
     </div>
   );
 };

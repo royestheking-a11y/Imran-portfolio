@@ -525,6 +525,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
+                    Hero Environmental Background Image URL
+                  </label>
+                  <input
+                    type="text"
+                    value={profileForm.heroBgImage || ''}
+                    onChange={e => setProfileForm({ ...profileForm, heroBgImage: e.target.value })}
+                    className="w-full px-4 py-2 rounded-xl bg-ivory-50 border border-ivory-300 text-xs text-charcoal-800"
+                    placeholder="https://images.unsplash.com/..."
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1">
                     Short Biography (100–150 words)
                   </label>
                   <textarea
@@ -717,7 +730,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
                       slug: `summit-${Date.now()}`,
                       title,
                       forum: "United Nations Framework Convention on Climate Change",
-                      eventType: "UN Climate Summit",
+                      category: "UN Conference",
                       year: 2024,
                       dates: "November 2024",
                       location: "Baku, Azerbaijan",
@@ -747,6 +760,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
                       <div className="flex items-center gap-2">
                         <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-forest-800 text-gold-300 uppercase">
                           {eng.badge}
+                        </span>
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-forest-900 border border-ivory-300">
+                          {eng.category}
                         </span>
                         <h4 className="font-serif text-lg font-bold text-forest-900">{eng.title}</h4>
                       </div>
@@ -1124,6 +1140,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
                       date: "2024",
                       url: "#",
                       excerpt: "Analysis on decentralized climate finance mechanisms and youth leadership.",
+                      coverImage: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1000&auto=format&fit=crop",
                       tags: ["Climate Policy", "ESN", "Loss and Damage"],
                       featured: true
                     });
