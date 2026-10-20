@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest: #153D32;
+  --color-ivory: #F5F2E9;
+  --color-white: #FFFFFF;
+  --color-sage: #B8C8B0;
+  --color-gold: #C7A96B;
+  --color-charcoal: #26312D;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F2E9;
+}
+::-webkit-scrollbar-thumb {
+  background: #B8C8B0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #153D32;
+}
+
+/* Modern Web Guidance: Dialog and modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(14, 40, 33, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Editorial selection */
+::selection {
+  background-color: #B8C8B0;
+  color: #0E2821;
+}
+
+/* Smooth transitions */
+.transition-luxury {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle pattern for background */
+.bg-grain {
+  background-image: radial-gradient(rgba(21, 61, 50, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.bg-grain-dark {
+  background-image: radial-gradient(rgba(184, 200, 176, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
