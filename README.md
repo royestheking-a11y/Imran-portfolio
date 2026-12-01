@@ -72,12 +72,25 @@ Deploy the generated `dist` directory on a static host that serves directory ind
 
 ## 5. Deploying the showcase on Vercel
 
-In Vercel, add a new project and import the GitHub repository
-`royestheking-a11y/Imran-portfolio`. Use the repository root and the `main` branch.
-The checked-in `vercel.json` sets the Vite preset, runs `npm ci` and
-`npm run build`, and serves `dist`. The public showcase can run without environment variables. Hosted admin setup is described below.
+The deployment source is the `main` branch of
+[`royestheking-a11y/Imran-portfolio`](https://github.com/royestheking-a11y/Imran-portfolio).
+The existing `imranhossainn.vercel.app` project was connected to a different
+repository, `rizqaratech/imranhossain`. Redeploying its old Git commit will not
+pick up this version.
 
-The build includes direct links for portfolio pages, case studies, and the admin. The public pages can use the checked-in content while hosted storage is being configured.
+- **From the Vercel dashboard:** Import the portfolio repository or connect it
+  to the existing project under **Settings → Git**. Select `main` for Production
+  and leave **Root Directory** at the repository root.
+- **Keep the existing Git connection and domain:** Check out this repository
+  and run `npx vercel link --project imranhossain --scope rizqs-projects-25b94b8e`
+  from its root. After completing the hosted admin setup below, run
+  `npx vercel deploy --prod`.
+
+The checked-in `vercel.json` sets the Vite preset, runs `npm ci` and
+`npm run build`, and serves `dist` together with the `api/portfolio.ts`
+Vercel Function. Deploy the source repository, since a deployment of the
+`dist` folder by itself cannot run the admin API. The public showcase can
+run before hosted admin configuration is complete.
 
 ### Hosted admin setup
 
@@ -86,6 +99,7 @@ The build includes direct links for portfolio pages, case studies, and the admin
    - `PORTFOLIO_ADMIN_USERNAME` (for example, `imran-admin`).
    - `PORTFOLIO_ADMIN_PASSWORD` (use a fresh, randomly generated password of at least 16 characters).
    - `PORTFOLIO_SESSION_SECRET` (use a separate random value of at least 32 characters, for example generated with `openssl rand -hex 32`).
-3. Redeploy, then open `/admin` on the deployed site. Use **Publish Draft** under **Site Settings & Backup** to update the live site without a new deployment.
+3. Deploy the updated `main` branch to **Production**, then open `/admin` on the deployed domain and sign in with the new hosted credentials.
+4. Verify that `/__portfolio/auth/session` returns HTTP 200 and shows `"needsSetup": false` when signed out. Then use **Publish Draft** under **Site Settings & Backup** to update the live site without a new deployment.
 
 Hosted drafts are saved in the current browser until published. Published content and uploaded images persist in Vercel Blob. Hosted uploads accept images up to 4 MB. After importing a local backup, commit any referenced local images to `public/uploads` or re-upload them through the hosted editor. The inquiry archive stays in the browser.
