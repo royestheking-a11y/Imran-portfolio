@@ -2,8 +2,8 @@ import {
   initialProfile, initialMetrics, initialExperiences, initialEngagements, initialProjects, initialAwards,
   initialEducation, initialTraining, initialLeadership, initialPublications, initialGallery,
   initialPageSections, initialSiteSettings,
-} from './initialData';
-import { fields, profileFields, sectionFields } from '../pages/admin/editorFields';
+} from './initialData.js';
+import { fields, profileFields, sectionFields } from '../pages/admin/editorFields.js';
 import type { Field } from '../pages/admin/ContentEditor';
 
 export const defaultContent = {
