@@ -54,7 +54,7 @@ export const GalleryPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-ivory-200 py-12 md:py-20">
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeader
+        <SectionHeader as="h1"
           badge="Visual Archives"
           title="Documentary photography & field gallery"
           subtitle="Capturing frontline climate interventions, grassroots workshops across 16 districts, and international delegations."
@@ -89,13 +89,21 @@ export const GalleryPage: React.FC = () => {
           {filtered.map((item, idx) => (
             <div
               key={item.id}
+              role="button"
+              tabIndex={0}
               onClick={() => openLightbox(idx)}
+              onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  openLightbox(idx);
+                }
+              }}
               className="group bg-white rounded-2xl overflow-hidden border border-ivory-300 shadow-subtle hover:shadow-elevated transition-luxury cursor-pointer flex flex-col justify-between"
             >
               <div className="aspect-[4/3] overflow-hidden relative bg-forest-950">
                 <img
-                  src={item.imageUrl}
-                  alt={item.title}
+                  src={item.imageUrl || undefined}
+                  alt={item.imageUrl.includes("images.unsplash.com/") ? "Illustrative stock photograph" : item.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
@@ -119,7 +127,7 @@ export const GalleryPage: React.FC = () => {
                   {item.title}
                 </h3>
                 <p className="text-xs text-charcoal-600 line-clamp-2 leading-relaxed">
-                  {item.caption}
+                  {item.imageUrl.includes("images.unsplash.com/") ? "Illustrative photograph" : item.caption}
                 </p>
               </div>
             </div>
@@ -138,8 +146,8 @@ export const GalleryPage: React.FC = () => {
             <div className="space-y-4">
               <div className="relative aspect-[16/10] bg-forest-950 rounded-xl overflow-hidden">
                 <img
-                  src={currentItem.imageUrl}
-                  alt={currentItem.title}
+                  src={currentItem.imageUrl || undefined}
+                  alt={currentItem.imageUrl.includes("images.unsplash.com/") ? "Illustrative stock photograph" : currentItem.title}
                   className="w-full h-full object-contain"
                 />
 
@@ -171,7 +179,7 @@ export const GalleryPage: React.FC = () => {
                   <span className="font-mono">{currentItem.year}</span>
                 </div>
                 <p className="text-sm text-charcoal-700 leading-relaxed">
-                  {currentItem.caption}
+                  {currentItem.imageUrl.includes("images.unsplash.com/") ? "Illustrative photograph" : currentItem.caption}
                 </p>
               </div>
             </div>

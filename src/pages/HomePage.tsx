@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useCMS } from '../context/CMSContext';
 import { SectionHeader } from '../components/common/SectionHeader';
 import { Modal } from '../components/common/Modal';
+import { projectPath } from '../projectRoutes';
 import {
   ArrowUpRight,
   MapPin,
@@ -25,7 +26,7 @@ import {
   FileText,
   Radio
 } from 'lucide-react';
-import { GlobalEngagement, Project, Award as AwardType, MediaPublication, GlobalCategory } from '../types';
+import { GlobalEngagement, Award as AwardType, MediaPublication, GlobalCategory } from '../types';
 
 interface HomePageProps {
   navigate: (path: string) => void;
@@ -36,7 +37,6 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
   // Selected item for modal details
   const [selectedEngagement, setSelectedEngagement] = useState<GlobalEngagement | null>(null);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedAward, setSelectedAward] = useState<AwardType | null>(null);
   const [selectedPublication, setSelectedPublication] = useState<MediaPublication | null>(null);
 
@@ -65,21 +65,17 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
     }
   };
 
-  const isSectionEnabled = (id: string) => {
-    const sec = sections.find(s => s.id === id);
-    return sec ? sec.isEnabled : true;
-  };
+  const sectionText = (id: string, field: 'customHeading' | 'customSubtitle', fallback: string) =>
+    sections.find(section => section.id === id)?.[field] || fallback;
 
   const filteredEngagements = engagements.filter(eng => {
     if (repCategory === 'all') return true;
     return eng.category === repCategory;
   });
 
-  return (
-    <div className="min-h-screen bg-ivory-200 text-charcoal-800">
-      
-      {/* 1. Hero Section: Centered Glass Hero Overlaid on Big Cover Image */}
-      {isSectionEnabled('hero') && (
+  const featuredEngagements = filteredEngagements.filter(engagement => engagement.featured);
+  const homepageSections: Record<string, React.ReactNode> = {
+    hero: (
         <section className="relative overflow-hidden min-h-[620px] lg:min-h-[700px] flex flex-col justify-between py-12 md:py-20 px-4 sm:px-6 lg:px-8 border-b border-ivory-300/80">
           
           {/* Big Delegation Background Image */}
@@ -104,12 +100,12 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
             {/* Main Headline */}
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-5xl font-normal text-white leading-[1.14] tracking-tight drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]">
-              {profile.heroHeadline}
+              {sectionText('hero', 'customHeading', profile.heroHeadline)}
             </h1>
 
             {/* Concise Subheadline */}
             <p className="text-base sm:text-lg text-ivory-100/90 leading-relaxed font-light max-w-2xl mx-auto drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
-              {profile.heroSubheadline}
+              {sectionText('hero', 'customSubtitle', profile.heroSubheadline)}
             </p>
 
             {/* Essential Glass Action Buttons - Centered */}
@@ -145,10 +141,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           </div>
 
         </section>
-      )}
-
-      {/* 2. Impact at a Glance Section */}
-      {isSectionEnabled('metrics') && (
+    ),
+    metrics: (
         <section className="py-16 md:py-20 bg-forest-900 text-ivory-100 border-b border-forest-800">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center max-w-2xl mx-auto">
@@ -156,15 +150,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 Measurable Impact
               </span>
               <h2 className="font-serif text-3xl md:text-4xl font-normal text-white mb-2">
-                Impact at a Glance
+                {sectionText('metrics', 'customHeading', "Impact at a Glance")}
               </h2>
               <p className="text-sm text-sage-200/90">
-                Verifiable field metrics delivered through Environmental Shapers Network and community coalitions.
+                {sectionText('metrics', 'customSubtitle', "Figures reported by Environmental Shapers Network and community coalitions.")}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {metrics.map((m) => (
+              {[...metrics].sort((a, b) => a.order - b.order).map((m) => (
                 <div
                   key={m.id}
                   className="bg-forest-950/60 p-6 rounded-2xl border border-forest-800 hover:border-gold-400/40 transition-luxury hover:-translate-y-1 group"
@@ -186,18 +180,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
           </div>
         </section>
-      )}
-
-      {/* 3. About & Core Mission Section with Dedicated Imagery */}
-      {isSectionEnabled('about') && (
+    ),
+    about: (
         <section className="py-20 md:py-28 bg-white border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-6 space-y-6">
+            <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
+              <div className="min-w-0 space-y-6">
                 <SectionHeader
                   badge="About Imran"
-                  title="Climate leadership grounded in grassroots reality"
-                  subtitle="A dedicated advocate working at the intersection of climate resilience, spatial analysis, and international multilateral policy."
+                  title={sectionText('about', 'customHeading', "Climate leadership grounded in grassroots reality")}
+                  subtitle={sectionText('about', 'customSubtitle', "A dedicated advocate working at the intersection of climate resilience, spatial analysis, and international multilateral policy.")}
                 />
 
                 <div className="space-y-4 text-charcoal-700 text-base leading-relaxed">
@@ -226,35 +218,12 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                   </button>
                 </div>
               </div>
-
-              {/* Right: Environmental & Fieldwork Photo Collage */}
-              <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-                <div className="space-y-4">
-                  <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/5] bg-forest-950 relative group">
-                    <img
-                      src={profile.aboutImages?.[0]?.url || "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop"}
-                      alt="UN Climate negotiations"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent flex items-end p-3 text-white text-xs">
-                      <span>UN Multilateral Plenary</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-4 pt-6">
-                  <div className="rounded-2xl overflow-hidden shadow-md aspect-[4/5] bg-forest-950 relative group">
-                    <img
-                      src={profile.aboutImages?.[1]?.url || "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1000&auto=format&fit=crop"}
-                      alt="Fieldwork along coastal embankment"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent flex items-end p-3 text-white text-xs">
-                      <span>Frontline Delta Fieldwork</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <img
+                src={profile.secondaryPortraitUrl || '/aboutme.avif'}
+                alt={profile.name}
+                loading="lazy"
+                className="aspect-[4/5] w-full max-w-sm justify-self-center rounded-2xl border border-ivory-300 bg-ivory-100 object-cover object-[right_55%] shadow-subtle"
+              />
             </div>
 
             {/* Core Values 4-Card Grid */}
@@ -278,16 +247,14 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
           </div>
         </section>
-      )}
-
-      {/* 4. Strategic Focus Areas */}
-      {isSectionEnabled('focus') && (
+    ),
+    focus: (
         <section className="py-20 md:py-28 bg-ivory-200 border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
               badge="Areas of Focus"
-              title="Strategic pathways for sustainable delta resilience"
-              subtitle="Five interconnected pathways driving systemic ecological and policy transformation."
+              title={sectionText('focus', 'customHeading', "Strategic pathways for sustainable delta resilience")}
+              subtitle={sectionText('focus', 'customSubtitle', "Five interconnected pathways driving systemic ecological and policy transformation.")}
               centered
             />
 
@@ -319,22 +286,20 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
           </div>
         </section>
-      )}
-
-      {/* 5. Global Climate Representation — Complete Categorized Post Types with Images */}
-      {isSectionEnabled('representation') && (
+    ),
+    representation: (
         <section className="py-20 md:py-28 bg-forest-950 text-ivory-100 border-b border-forest-900">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
               <div>
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-forest-800 text-gold-300 border border-gold-400/30 mb-3">
-                  Multilateral Diplomacy & Post Types
+                  Multilateral Diplomacy
                 </span>
                 <h2 className="font-serif text-3xl md:text-5xl font-normal text-white">
-                  Global Climate Representation
+                  {sectionText('representation', 'customHeading', "Global Climate Representation")}
                 </h2>
                 <p className="text-sage-300 text-sm md:text-base mt-2 max-w-xl">
-                  Verified interventions across UN Summits, bilateral meetings with world leaders, and keynotes worldwide.
+                  {sectionText('representation', 'customSubtitle', "Selected UN summits, bilateral meetings, and speaking engagements.")}
                 </p>
               </div>
 
@@ -342,7 +307,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 onClick={() => navigate('/global-representation')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-ivory-100 text-sm font-semibold transition-colors border border-forest-700 self-start md:self-auto"
               >
-                <span>View All 27 Engagements</span>
+                <span>View All {engagements.length} Engagements</span>
                 <ArrowUpRight className="w-4 h-4 text-gold-400" />
               </button>
             </div>
@@ -373,15 +338,24 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
             {/* Post Type Grid with Imagery */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {filteredEngagements.slice(0, 8).map((eng) => (
+              {(featuredEngagements.length ? featuredEngagements : filteredEngagements).slice(0, 3).map((eng) => (
                 <div
                   key={eng.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedEngagement(eng)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelectedEngagement(eng);
+                    }
+                  }}
                   className="bg-forest-900/80 rounded-2xl overflow-hidden border border-forest-800 hover:border-gold-400/50 hover:shadow-elevated transition-luxury cursor-pointer group flex flex-col"
                 >
                   <div className="aspect-[16/10] overflow-hidden relative">
                     <img
-                      src={eng.image}
+                      loading="lazy"
+                      src={eng.image || undefined}
                       alt={eng.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -414,17 +388,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
           </div>
         </section>
-      )}
-
-      {/* 6. Selected Projects with Rich Photography */}
-      {isSectionEnabled('projects') && (
+    ),
+    projects: (
         <section className="py-20 md:py-28 bg-white border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <SectionHeader
                 badge="Field Interventions"
-                title="Selected climate projects & verified outcomes"
-                subtitle="Practical solutions combining community stewardship, nature-based infrastructure, and circular economics."
+                title={sectionText('projects', 'customHeading', "Selected climate projects & outcomes")}
+                subtitle={sectionText('projects', 'customSubtitle', "Practical solutions combining community stewardship, nature-based infrastructure, and circular economics.")}
               />
 
               <button
@@ -437,15 +409,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {projects.slice(0, 3).map((proj) => (
-                <div
+              {projects.filter(project => project.featured).slice(0, 3).map((proj) => (
+                <a
                   key={proj.id}
-                  onClick={() => setSelectedProject(proj)}
+                  href={projectPath(proj)}
                   className="bg-ivory-100 rounded-2xl overflow-hidden border border-ivory-300 hover:border-forest-700 hover:shadow-elevated transition-luxury cursor-pointer group flex flex-col"
                 >
                   <div className="aspect-[16/11] overflow-hidden relative">
                     <img
-                      src={proj.coverImage}
+                      loading="lazy"
+                      src={proj.coverImage || undefined}
                       alt={proj.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -484,21 +457,19 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>
         </section>
-      )}
-
-      {/* 7. Awards & Recognition */}
-      {isSectionEnabled('awards') && (
+    ),
+    awards: (
         <section className="py-20 md:py-28 bg-ivory-200 border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeader
               badge="Accreditation"
-              title="Verified awards, honors & fellowships"
-              subtitle="Recognitions for grassroots climate innovation, policy analysis, and youth empowerment."
+              title={sectionText('awards', 'customHeading', "Awards, honors & fellowships")}
+              subtitle={sectionText('awards', 'customSubtitle', "Recognitions for grassroots climate innovation, policy analysis, and youth empowerment.")}
               centered
             />
 
@@ -506,7 +477,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               {awards.map((award) => (
                 <div
                   key={award.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedAward(award)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelectedAward(award);
+                    }
+                  }}
                   className="bg-white p-7 rounded-2xl border border-ivory-300 hover:border-gold-500 hover:shadow-elevated transition-luxury cursor-pointer group flex flex-col justify-between"
                 >
                   <div>
@@ -553,17 +532,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
           </div>
         </section>
-      )}
-
-      {/* 8. Media & Speeches Section with Photography Covers */}
-      {isSectionEnabled('media') && (
+    ),
+    media: (
         <section className="py-20 md:py-28 bg-white border-b border-ivory-300">
           <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <SectionHeader
                 badge="Media & Speeches"
-                title="Policy briefs, addresses & commentaries"
-                subtitle="Documented contributions to climate diplomacy, loss and damage financing, and youth empowerment."
+                title={sectionText('media', 'customHeading', "Policy briefs, addresses & commentaries")}
+                subtitle={sectionText('media', 'customSubtitle', "Documented contributions to climate diplomacy, loss and damage financing, and youth empowerment.")}
               />
 
               <button
@@ -576,17 +553,26 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {publications.filter(p => p.featured).slice(0, 4).map((pub) => (
+              {publications.filter(p => p.featured).slice(0, 2).map((pub) => (
                 <div
                   key={pub.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setSelectedPublication(pub)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelectedPublication(pub);
+                    }
+                  }}
                   className="bg-ivory-100 rounded-2xl overflow-hidden border border-ivory-300 hover:border-forest-700 hover:shadow-elevated transition-luxury cursor-pointer flex flex-col justify-between group"
                 >
                   <div>
                     {/* Media Image Cover */}
                     <div className="aspect-[16/10] overflow-hidden relative bg-forest-950">
                       <img
-                        src={pub.coverImage}
+                        loading="lazy"
+                        src={pub.coverImage || undefined}
                         alt={pub.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -621,10 +607,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
           </div>
         </section>
-      )}
-
-      {/* 9. Collaboration Call-to-Action */}
-      {isSectionEnabled('cta') && (
+    ),
+    cta: (
         <section className="py-20 md:py-28 bg-forest-900 text-ivory-100 relative overflow-hidden bg-grain-dark">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-forest-800 text-gold-300 border border-gold-400/30">
@@ -632,11 +616,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </span>
 
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight leading-tight">
-              Ready to Advance Climate Resilience Together?
+              {sectionText('cta', 'customHeading', "Ready to Advance Climate Resilience Together?")}
             </h2>
 
             <p className="text-base sm:text-lg text-sage-200 leading-relaxed max-w-2xl mx-auto">
-              Open to keynote invitations, multilateral delegations, climate adaptation research collaborations, and youth leadership masterclasses worldwide.
+              {sectionText('cta', 'customSubtitle', "Open to keynote invitations, multilateral delegations, climate adaptation research collaborations, and youth leadership masterclasses worldwide.")}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -657,9 +641,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
           </div>
         </section>
+    ),
+  };
+
+  return (
+    <div className="min-h-screen bg-ivory-200 text-charcoal-800">
+      {!sections.some(section => section.id === 'hero' && section.isEnabled) && <h1 className="sr-only">{profile.name}</h1>}
+      {[...sections].sort((a, b) => a.order - b.order).map(section =>
+        section.isEnabled && <React.Fragment key={section.id}>{homepageSections[section.id]}</React.Fragment>
       )}
 
-      {/* Detail Modals */}
       {selectedEngagement && (
         <Modal
           isOpen={!!selectedEngagement}
@@ -670,7 +661,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           <div className="space-y-6">
             <div className="aspect-[16/9] rounded-xl overflow-hidden">
               <img
-                src={selectedEngagement.image}
+                loading="lazy"
+                src={selectedEngagement.image || undefined}
                 alt={selectedEngagement.title}
                 className="w-full h-full object-cover"
               />
@@ -726,72 +718,6 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </Modal>
       )}
 
-      {selectedProject && (
-        <Modal
-          isOpen={!!selectedProject}
-          onClose={() => setSelectedProject(null)}
-          title={selectedProject.title}
-          badge={selectedProject.status}
-        >
-          <div className="space-y-6">
-            <div className="aspect-[16/9] rounded-xl overflow-hidden">
-              <img
-                src={selectedProject.coverImage}
-                alt={selectedProject.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-ivory-100 rounded-xl text-xs">
-              <div>
-                <span className="text-charcoal-500 block">Role</span>
-                <span className="font-bold text-forest-900">{selectedProject.role}</span>
-              </div>
-              <div>
-                <span className="text-charcoal-500 block">Timeframe</span>
-                <span className="font-bold text-forest-900">{selectedProject.timeframe}</span>
-              </div>
-              <div>
-                <span className="text-charcoal-500 block">Location</span>
-                <span className="font-bold text-forest-900">{selectedProject.location}</span>
-              </div>
-              <div>
-                <span className="text-charcoal-500 block">Beneficiaries</span>
-                <span className="font-bold text-forest-900">{selectedProject.beneficiaries}</span>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-serif text-lg font-bold text-forest-900 mb-2">Objective</h4>
-              <p className="text-sm leading-relaxed text-charcoal-700">{selectedProject.objective}</p>
-            </div>
-
-            <div>
-              <h4 className="font-serif text-lg font-bold text-forest-900 mb-3">Verified Results</h4>
-              <ul className="space-y-2">
-                {selectedProject.outcomes.map((o, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-charcoal-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-serif text-lg font-bold text-forest-900 mb-2">Key Implementing Partners</h4>
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.partners.map((p, i) => (
-                  <span key={i} className="px-3 py-1 rounded-md text-xs bg-sage-100 text-forest-900 font-medium">
-                    {p}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Modal>
-      )}
-
       {selectedAward && (
         <Modal
           isOpen={!!selectedAward}
@@ -842,7 +768,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           <div className="space-y-6">
             <div className="aspect-[16/9] rounded-xl overflow-hidden">
               <img
-                src={selectedPublication.coverImage}
+                loading="lazy"
+                src={selectedPublication.coverImage || undefined}
                 alt={selectedPublication.title}
                 className="w-full h-full object-cover"
               />
@@ -864,19 +791,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               <p className="text-sm leading-relaxed text-charcoal-700">{selectedPublication.excerpt}</p>
             </div>
 
-            <div className="pt-2">
+            {/^https?:\/\//i.test(selectedPublication.url) && (
               <a
                 href={selectedPublication.url}
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert("This document is archived in the verified research dossier.");
-                }}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest-800 text-ivory-100 text-xs font-semibold hover:bg-forest-900 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Access Original Article Archive</span>
+                <span>Access Original Source</span>
               </a>
-            </div>
+            )}
           </div>
         </Modal>
       )}

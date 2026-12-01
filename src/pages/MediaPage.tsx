@@ -43,7 +43,7 @@ export const MediaPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-ivory-200 py-12 md:py-20">
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeader
+        <SectionHeader as="h1"
           badge="Dispatches & Commentary"
           title="Media, Speeches & Policy Briefs"
           subtitle="Documented contributions to multilateral loss and damage financing, intergenerational climate justice, and geospatial adaptation policies."
@@ -86,14 +86,22 @@ export const MediaPage: React.FC = () => {
           {filtered.map(pub => (
             <div
               key={pub.id}
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedPub(pub)}
+              onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setSelectedPub(pub);
+                }
+              }}
               className="bg-white rounded-3xl overflow-hidden border border-ivory-300 hover:border-forest-700 hover:shadow-elevated transition-luxury cursor-pointer group flex flex-col justify-between"
             >
               <div>
                 {/* Media Image Banner */}
                 <div className="aspect-[16/10] overflow-hidden relative bg-forest-950">
                   <img
-                    src={pub.coverImage}
+                    src={pub.coverImage || undefined}
                     alt={pub.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -148,7 +156,7 @@ export const MediaPage: React.FC = () => {
             <div className="space-y-6">
               <div className="aspect-[16/9] rounded-xl overflow-hidden bg-forest-950">
                 <img
-                  src={selectedPub.coverImage}
+                  src={selectedPub.coverImage || undefined}
                   alt={selectedPub.title}
                   className="w-full h-full object-cover"
                 />
@@ -172,23 +180,19 @@ export const MediaPage: React.FC = () => {
 
               <div className="p-4 bg-sage-50 border border-sage-200 rounded-xl">
                 <p className="text-xs text-charcoal-700 leading-relaxed">
-                  This dispatch reflects verified statements and policy analyses authored by Imran Hossain as part of his multilateral climate delegation work.
+                  This dispatch reflects statements and policy analyses authored by Imran Hossain as part of his multilateral climate delegation work.
                 </p>
               </div>
 
-              <div className="pt-2">
+              {/^https?:\/\//i.test(selectedPub.url) && (
                 <a
                   href={selectedPub.url}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert("This document is archived in the verified research dossier. In a live production deployment, this links directly to the external peer review or press platform.");
-                  }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest-800 text-ivory-100 text-xs font-semibold hover:bg-forest-900 transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Access Original Article Archive</span>
+                  <span>Access Original Source</span>
                 </a>
-              </div>
+              )}
             </div>
           </Modal>
         )}

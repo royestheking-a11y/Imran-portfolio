@@ -20,7 +20,7 @@ export const EducationPage: React.FC = () => {
         
         {/* Academic Degrees */}
         <div>
-          <SectionHeader
+          <SectionHeader as="h1"
             badge="Academic Foundation"
             title="Degrees & university qualifications"
             subtitle="Academic research specializing in environmental systems, disaster management, and spatial modeling."

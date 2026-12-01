@@ -100,11 +100,11 @@ export const initialProfile: Profile = {
   github: "https://github.com/imran-esn",
   cvUrl: "#download-profile",
   portraitUrl: "/cover.avif",
-  secondaryPortraitUrl: "/cover.avif",
+  secondaryPortraitUrl: "/aboutme.avif",
   aboutImages: [
     {
-      url: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
-      caption: "Multilateral plenary discussions at UN Climate Change Conferences."
+      url: "/aboutme.avif",
+      caption: "Imran Hossain - Climate negotiator, environmental innovator & youth leader."
     },
     {
       url: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1000&auto=format&fit=crop",
@@ -242,19 +242,157 @@ export const initialExperiences: Experience[] = [
   }
 ];
 
-// Complete verified 27 Global Representations categorized into distinct post types
+// Complete verified 27 Global Representations categorized into distinct post types in order
 export const initialEngagements: GlobalEngagement[] = [
-  // 1. UNEP OEWG-3 Science–Policy Forum
+  // 1. Speaking on Climate Adaptation and Resilience in South Asia- CEPCA 2024, Ottawa, Canada
+  {
+    id: "eng-cepca-ottawa-speaking",
+    slug: "speaking-climate-adaptation-south-asia-cepca-ottawa",
+    title: "Speaking on Climate Adaptation and Resilience in South Asia — CEPCA 2024, Ottawa, Canada",
+    forum: "Canada-East Asia/South Asia Policy Conference (CEPCA)",
+    category: "Speaking & Keynote",
+    year: 2024,
+    dates: "2024",
+    location: "Ottawa, Canada",
+    role: "Keynote Speaker & Bangladesh Representative",
+    summary: "Representing Bangladesh, I shared perspectives on the urgent need to strengthen climate adaptation and resilience across South Asia—one of the world's most climate-vulnerable regions. Drawing on Bangladesh's experience in addressing floods, cyclones, river erosion, sea-level rise, and other climate-induced challenges, I highlighted the importance of locally led adaptation, disaster risk reduction, ecosystem restoration, and climate-resilient development.",
+    officialNarrative: "Representing Bangladesh, I shared perspectives on the urgent need to strengthen climate adaptation and resilience across South Asia—one of the world's most climate-vulnerable regions. Drawing on Bangladesh's experience in addressing floods, cyclones, river erosion, sea-level rise, and other climate-induced challenges, I highlighted the importance of locally led adaptation, disaster risk reduction, ecosystem restoration, and climate-resilient development.\n\nDuring the session, I emphasized that Bangladesh's progress in community-based adaptation and climate resilience offers valuable lessons for regional cooperation. I advocated for stronger collaboration among governments, researchers, civil society, the private sector, and youth to accelerate innovative and evidence-based solutions. As a representative from Bangladesh, I reinforced the importance of amplifying the voices of climate-vulnerable communities and promoting inclusive partnerships that support sustainable development, environmental resilience, and collective climate action across South Asia.",
+    highlights: [
+      "Represented Bangladesh addressing regional climate vulnerability across South Asia.",
+      "Presented practical community-based adaptation and disaster risk reduction models.",
+      "Advocated for inclusive partnerships spanning governments, researchers, civil society, and youth."
+    ],
+    image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1000&auto=format&fit=crop",
+    badge: "CEPCA 2024",
+    featured: true
+  },
+
+  // 2. Climate Adaptation Team | CEPCA 2024, Ottawa, Canada
+  {
+    id: "eng-cepca-adaptation-team",
+    slug: "climate-adaptation-team-cepca-ottawa",
+    title: "Climate Adaptation Team | CEPCA 2024, Ottawa, Canada",
+    forum: "CEPCA International Taskforce",
+    category: "Fellowship & Delegation",
+    year: 2024,
+    dates: "2024",
+    location: "Ottawa, Canada",
+    role: "Climate Adaptation Specialist & Working Group Member",
+    summary: "Collaborated with an international team of climate adaptation professionals, researchers, and emergency management experts at the Canadian Emergency Preparedness and Climate Adaptation (CEPCA) Convention 2024.",
+    officialNarrative: "It was a privilege to collaborate with an international team of climate adaptation professionals, researchers, and emergency management experts at the Canadian Emergency Preparedness and Climate Adaptation (CEPCA) Convention 2024. Together, we exchanged knowledge and explored innovative approaches to climate resilience, disaster risk reduction, resilient infrastructure, and sustainable adaptation. This experience reinforced the importance of international collaboration, multidisciplinary partnerships, and shared learning in developing practical solutions that strengthen communities and address the growing impacts of climate change.",
+    highlights: [
+      "Exchanged knowledge on resilient infrastructure and disaster risk reduction with Canadian & global experts.",
+      "Explored multidisciplinary adaptation solutions for climate-stressed frontline territories.",
+      "Strengthened international peer partnerships across emergency management and climate science."
+    ],
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop",
+    badge: "CEPCA Team",
+    featured: true
+  },
+
+  // 3. Speaking at the Summit of the Future | Advancing Climate Action for South Asia
+  {
+    id: "eng-summit-future-advancing",
+    slug: "speaking-summit-of-the-future-south-asia",
+    title: "Speaking at the Summit of the Future | Advancing Climate Action for South Asia",
+    forum: "United Nations Summit of the Future",
+    category: "Speaking & Keynote",
+    year: 2024,
+    dates: "September 2024",
+    location: "UN Headquarters, New York, USA",
+    role: "Youth Speaker & Delegate",
+    summary: "Speaking at the United Nations Summit of the Future was a meaningful opportunity to represent the voices of Bangladeshi youth and highlight the urgent need for stronger climate action across South Asia.",
+    officialNarrative: "Speaking at the United Nations Summit of the Future was a meaningful opportunity to represent the voices of Bangladeshi youth and highlight the urgent need for stronger climate action across South Asia. I shared the realities faced by climate-vulnerable communities in Bangladesh, where floods, cyclones, river erosion, and sea-level rise continue to threaten lives, livelihoods, and ecosystems.\n\nMy message emphasized that climate action must be inclusive, science-based, and locally led, with young people playing an active role in shaping policies and delivering solutions. I called for greater investment in climate adaptation, resilience, nature-based solutions, and regional cooperation to protect vulnerable communities and accelerate sustainable development.\n\nRepresenting Bangladesh at this global platform reinforced my commitment to ensuring that youth voices are included in international climate dialogue and that the experiences of climate-vulnerable countries help shape a more resilient, just, and sustainable future for South Asia and the world.",
+    highlights: [
+      "Represented Bangladeshi youth realities before global ambassadors at UN Headquarters.",
+      "Advocated for science-based, locally led adaptation and nature-based solutions.",
+      "Called for increased capital investment in climate resilience and regional cooperation across South Asia."
+    ],
+    image: "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?q=80&w=1000&auto=format&fit=crop",
+    badge: "Summit of the Future",
+    featured: true
+  },
+
+  // 4. Representation at the 79th United Nations General Assembly (UNGA 79) | Climate Action in South Asia
+  {
+    id: "eng-unga79-representation",
+    slug: "representation-unga-79-south-asia",
+    title: "Representation at the 79th United Nations General Assembly (UNGA 79) | Climate Action in South Asia",
+    forum: "79th United Nations General Assembly (UNGA 79)",
+    category: "UN Conference",
+    year: 2024,
+    dates: "September 2024",
+    location: "New York, USA",
+    role: "Official Youth Delegate",
+    summary: "Representing Bangladesh as part of the delegation at the 79th United Nations General Assembly (UNGA 79) contributing to global dialogue on climate action, sustainable development, and regional resilience.",
+    officialNarrative: "Representing Bangladesh as part of the delegation at the 79th United Nations General Assembly (UNGA 79) was a profound opportunity to contribute to global dialogue on climate action, sustainable development, and regional resilience. Together with fellow delegates, we brought forward the voices and lived experiences of South Asia's climate-vulnerable communities, highlighting the urgent challenges posed by floods, cyclones, river erosion, sea-level rise, biodiversity loss, and climate-induced displacement.\n\nOur engagement emphasized the need for ambitious climate action, equitable climate finance, locally led adaptation, nature-based solutions, and strengthened regional cooperation to safeguard communities and ecosystems across South Asia. We also advocated for meaningful youth participation in global climate governance, recognizing young people as essential partners in shaping innovative, sustainable, and inclusive climate solutions.",
+    highlights: [
+      "Elevated South Asian coastal realities at high-level UNGA 79 deliberations in New York.",
+      "Championed equitable climate finance and nature-based solutions for delta ecosystems.",
+      "Advocated for formal youth inclusion in global climate governance frameworks."
+    ],
+    image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1000&auto=format&fit=crop",
+    badge: "UNGA 79",
+    featured: true
+  },
+
+  // 5. Speaking on Climate Adaptation and Loss & Damage | Summit of the Future
+  {
+    id: "eng-summit-future-loss-damage",
+    slug: "speaking-climate-adaptation-loss-damage-summit-future",
+    title: "Speaking on Climate Adaptation and Loss & Damage | Summit of the Future",
+    forum: "UN Summit of the Future Action Days",
+    category: "Speaking & Keynote",
+    year: 2024,
+    dates: "September 2024",
+    location: "New York, USA",
+    role: "Panelist & Climate Speaker",
+    summary: "Speaking on one of the most urgent challenges facing climate-vulnerable countries: Climate adaptation and Loss & Damage, drawing on frontline realities of Bangladesh.",
+    officialNarrative: "Summit of the Future provided an opportunity to speak on one of the most urgent challenges facing climate-vulnerable countries- Climate adaptation and Loss & Damage. Drawing on the experiences of Bangladesh, I highlighted how rising sea levels, river erosion, extreme weather events, and climate-induced displacement continue to affect the lives and livelihoods of millions of people.\n\nI emphasized that adaptation is no longer a choice but a necessity. Strengthening community resilience requires increased investment in locally led adaptation, resilient infrastructure, ecosystem restoration, and early warning systems. At the same time, I called for stronger international support to address Loss & Damage, ensuring that countries and communities facing irreversible climate impacts receive timely, equitable, and accessible financial and technical assistance.\n\nThe discussion reinforced my commitment to advocating for climate justice, equitable resource allocation, and international cooperation that delivers meaningful support to the world's most vulnerable communities.",
+    highlights: [
+      "Addressed high-level panel on non-economic loss, displacement, and adaptation finance.",
+      "Called for accessible, grant-based financing mechanisms for frontline vulnerable states.",
+      "Stressed that climate adaptation is an immediate humanitarian and developmental imperative."
+    ],
+    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
+    badge: "Loss & Damage",
+    featured: true
+  },
+
+  // 6. Speaking at the Science -Policy Forum, Geneva | Global Action on Plastic Pollution
+  {
+    id: "eng-science-policy-geneva",
+    slug: "speaking-science-policy-forum-geneva-plastics",
+    title: "Speaking at the Science–Policy Forum, Geneva | Global Action on Plastic Pollution",
+    forum: "UNEP Science–Policy Forum",
+    category: "Speaking & Keynote",
+    year: 2024,
+    dates: "June 2024",
+    location: "Geneva, Switzerland",
+    role: "Representative, Major Groups and Stakeholders",
+    summary: "Contributing to international discussions on global action against plastic pollution across its entire lifecycle at the Science–Policy Forum in Geneva.",
+    officialNarrative: "It was a privilege to speak at the Science–Policy Forum in Geneva, contributing to international discussions on one of the world's most pressing environmental challenges- plastic pollution. As a representative of the Major Groups and Stakeholders, I highlighted the urgent need for ambitious, science-based, and legally binding actions to address plastic pollution across its entire life cycle.\n\nDuring my intervention, I emphasized that plastic pollution is not only an environmental issue but also a threat to human health, biodiversity, marine ecosystems, climate resilience, and sustainable development. I called for stronger global cooperation to reduce plastic production, promote circular economy solutions, strengthen waste management systems, and accelerate innovation in sustainable alternatives.\n\nI also stressed the importance of ensuring meaningful youth participation and civil society engagement in international environmental negotiations, ensuring that grassroots realities and future generations' interests are reflected in global policy frameworks.",
+    highlights: [
+      "Spoke on legally binding global instruments to curb lifecycle plastic pollution.",
+      "Highlighted impacts on human health, marine ecosystems, and delta resilience.",
+      "Championed circular economy solutions and grassroots stakeholder integration."
+    ],
+    image: "https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?q=80&w=1000&auto=format&fit=crop",
+    badge: "Geneva Plastics",
+    featured: true
+  },
+
+  // 7. UNEP OEWG-3 Science–Policy Forum
   {
     id: "eng-unep-oewg3",
     slug: "unep-oewg3-geneva",
-    title: "UNEP OEWG-3 Science–Policy Forum, Geneva",
+    title: "UNEP OEWG-3 Science–Policy Forum",
     forum: "United Nations Environment Programme (UNEP)",
     category: "UN Conference",
     year: 2024,
     dates: "June 2024",
     location: "Geneva, Switzerland",
-    role: "Representative, Children & Youth Major Group",
+    role: "Representative, Children and Youth Major Group",
     summary: "The third session of the open-ended working group (OEWG-3) under the United Nations Environment Programme (UNEP) in Geneva was a valuable opportunity to engage in global discussions on strengthening the science–policy interface for the sound management of chemicals, waste, and pollution.",
     officialNarrative: "The third session of the open-ended working group (OEWG-3) under the United Nations Environment Programme (UNEP) in Geneva was a valuable opportunity to engage in global discussions on strengthening the science–policy interface for the sound management of chemicals, waste, and pollution.\n\nRepresenting the Children and Youth Major Group, I contributed to discussions on the importance of science-based policymaking, environmental governance, pollution prevention, and meaningful youth participation in international decision-making. The forum highlighted the need for stronger collaboration between governments, scientists, civil society, and young people to transform scientific evidence into effective environmental policies and actions.\n\nThis experience reinforced my commitment to advancing evidence-based environmental solutions, international cooperation, and youth leadership in addressing global environmental challenges and building a healthier, more sustainable future for present and future generations.",
     highlights: [
@@ -267,7 +405,73 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: true
   },
 
-  // 2. Commonwealth Secretariat at COP27
+  // 8. Climate Reality Leadership Corps Training | Representing Bangladesh
+  {
+    id: "eng-climate-reality-corps",
+    slug: "climate-reality-leadership-corps-training-bangladesh",
+    title: "Climate Reality Leadership Corps Training | Representing Bangladesh",
+    forum: "The Climate Reality Project (Founded by Al Gore)",
+    category: "Fellowship & Delegation",
+    year: 2023,
+    dates: "2023",
+    location: "Global / Hybrid",
+    role: "Certified Climate Reality Leader & Delegate",
+    summary: "Completed rigorous international training representing Bangladesh in climate science communication, strategic campaigning, and public mobilization led by former US Vice President Al Gore.",
+    officialNarrative: "Completed rigorous international training in climate science communication, strategic campaigning, and public mobilization led by former US Vice President Al Gore. As a representative from Bangladesh, I engaged in deep-dive strategic analysis of delta vulnerability, clean energy acceleration, and grassroots climate storytelling.",
+    highlights: [
+      "Certified as a Climate Reality Leader to conduct grassroots public climate masterclasses.",
+      "Engaged in advanced workshops on renewable energy transition economics and grassroots mobilization."
+    ],
+    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop",
+    badge: "Climate Reality",
+    featured: false
+  },
+
+  // 9. Climate Reality Leadership Corps Training | Learning, Leadership & Climate Action
+  {
+    id: "eng-climate-reality-action",
+    slug: "climate-reality-learning-leadership-action",
+    title: "Climate Reality Leadership Corps Training | Learning, Leadership & Climate Action",
+    forum: "Climate Reality Global Network",
+    category: "Fellowship & Delegation",
+    year: 2023,
+    dates: "2023",
+    location: "Global",
+    role: "Alumni Leader & Mentor",
+    summary: "Facilitated south-south peer exchange on accelerating decentralized renewable energy adoption in deltaic agrarian communities.",
+    officialNarrative: "Facilitated south-south peer exchange on accelerating decentralized renewable energy adoption in deltaic agrarian communities. Strengthened leadership methodologies, peer mentorship frameworks, and localized advocacy toolkits across South Asia.",
+    highlights: [
+      "Trained 50+ young peer climate advocates across South Asia.",
+      "Developed presentation toolkits tailored to regional flood and salinity risk."
+    ],
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000&auto=format&fit=crop",
+    badge: "Peer Mentorship",
+    featured: false
+  },
+
+  // 10. Speaking on Climate Action Challenges in Bangladesh's Local Communities
+  {
+    id: "eng-speaking-local-challenges",
+    slug: "speaking-climate-action-challenges-bangladesh-communities",
+    title: "Speaking on Climate Action Challenges in Bangladesh's Local Communities",
+    forum: "South Asian Climate Resilience Dialogues",
+    category: "Speaking & Keynote",
+    year: 2023,
+    dates: "2023",
+    location: "Dhaka & International Virtual",
+    role: "Keynote Speaker",
+    summary: "Keynote examining real-world obstacles in coastal embankments, climate displacement, and practical barriers to accessing adaptation finance at the grassroots level.",
+    officialNarrative: "Keynote examining real-world obstacles in coastal embankments, climate displacement, and practical barriers to accessing adaptation finance at the grassroots level. Drew on extensive fieldwork across haor and coastal delta districts to present concrete policy interventions.",
+    highlights: [
+      "Detailed the micro-level realities of seasonal floods and coastal saline intrusion.",
+      "Discussed how community-led innovations overcome bureaucratic funding delays."
+    ],
+    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=1000&auto=format&fit=crop",
+    badge: "Keynote Address",
+    featured: false
+  },
+
+  // 11. Commonwealth Secretariat at COP27
   {
     id: "eng-commonwealth-cop27",
     slug: "commonwealth-secretariat-cop27",
@@ -290,7 +494,52 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: true
   },
 
-  // 3. Bangladesh Youth Representative at COP28
+  // 12. Speaking on Climate Action Challenges in South Asia
+  {
+    id: "eng-speaking-south-asia",
+    slug: "speaking-climate-action-challenges-south-asia",
+    title: "Speaking on Climate Action Challenges in South Asia",
+    forum: "Regional Environmental Leadership Colloquium",
+    category: "Speaking & Keynote",
+    year: 2023,
+    dates: "2023",
+    location: "Regional Platform",
+    role: "Invited Speaker",
+    summary: "Regional intervention focusing on cross-border glacier melt, monsoon unpredictability, and joint air pollution and plastic waste frameworks across South Asia.",
+    officialNarrative: "Regional intervention focusing on cross-border glacier melt, monsoon unpredictability, and joint air pollution and plastic waste frameworks across South Asia. Addressed common vulnerabilities and advocated for multilateral cooperation.",
+    highlights: [
+      "Called for cross-border scientific data sharing for early warning systems.",
+      "Advocated for regional youth taskforces in SAARC and BIMSTEC."
+    ],
+    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
+    badge: "Regional Summit",
+    featured: false
+  },
+
+  // 13. Youth Negotiator – Bangladesh Government Youth Delegation
+  {
+    id: "eng-govt-delegation",
+    slug: "youth-negotiator-bangladesh-government-delegation",
+    title: "Youth Negotiator – Bangladesh Government Youth Delegation",
+    forum: "Ministry of Environment, Forest and Climate Change (MoEFCC)",
+    category: "Bilateral & Ministerial",
+    year: 2023,
+    dates: "2023",
+    location: "Dhaka & International",
+    role: "Youth Negotiator",
+    summary: "Selected as an official youth negotiator within the national delegation, tracking negotiations on adaptation finance and technology transfer.",
+    officialNarrative: "Selected as an official youth negotiator within the national delegation, tracking negotiations on adaptation finance and technology transfer. Represented national youth perspectives in pre-COP strategy meetings and inter-ministerial reviews.",
+    highlights: [
+      "Supported delegation background briefings on youth-centric climate indicators.",
+      "Tracked Article 7 adaptation communications and global goal on adaptation.",
+      "Bridged civil society recommendations with ministerial negotiating tracks."
+    ],
+    image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1000&auto=format&fit=crop",
+    badge: "Official Negotiator",
+    featured: true
+  },
+
+  // 14. Bangladesh Youth Representative at COP28
   {
     id: "eng-youth-rep-cop28",
     slug: "bangladesh-youth-representative-cop28",
@@ -301,7 +550,7 @@ export const initialEngagements: GlobalEngagement[] = [
     dates: "November — December 2023",
     location: "Expo City, Dubai, UAE",
     role: "Official Bangladesh Youth Representative",
-    summary: "Representing Bangladesh at COP28 was a significant milestone in my journey as a youth leader and climate advocate, contributing youth perspectives to international negotiations on Loss & Damage and adaptation.",
+    summary: "Representing Bangladesh at COP28 was a significant milestone in my journey as a youth leader and climate advocate, engaging global policymakers and fellow youth representatives.",
     officialNarrative: "Representing Bangladesh at COP28 was a significant milestone in my journey as a youth leader and climate advocate. I had the opportunity to engage with global policymakers, experts, and fellow youth representatives to discuss innovative solutions for climate resilience, sustainable development, and inclusive governance. Through meaningful dialogue and collaboration, I contributed youth perspectives to international discussions on climate action and the Sustainable Development Goals. This experience strengthened my commitment to advancing evidence-based policy, empowering young people, and building partnerships that create lasting environmental and social impact. I remain dedicated to driving positive change through leadership, collaboration, and meaningful global engagement.",
     highlights: [
       "Contributed official youth inputs to multilateral adaptation and finance negotiations.",
@@ -313,76 +562,7 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: true
   },
 
-  // 4. Speaking on Climate Justice at COP28
-  {
-    id: "eng-climate-justice-cop28",
-    slug: "speaking-climate-justice-cop28",
-    title: "Speaking on Climate Justice at COP28",
-    forum: "UNFCCC COP28 Plenary / Pavilion",
-    category: "Speaking & Keynote",
-    year: 2023,
-    dates: "December 2023",
-    location: "Dubai, UAE",
-    role: "Keynote Speaker",
-    summary: "Advocating on the international stage about climate justice and equitable support for frontline developing nations bearing the brunt of climate breakdown.",
-    officialNarrative: "At the 28th United Nations Climate Change Conference (COP28), I had the privilege of speaking on the international stage about climate justice, advocating for equitable and inclusive climate action for the world's most vulnerable communities. My intervention highlighted the disproportionate impacts of climate change on developing countries, particularly coastal and climate-vulnerable regions, while calling for stronger commitments to climate finance, adaptation, and loss and damage.\n\nDrawing on my experience working with youth, local communities, and environmental organisations in Bangladesh, I emphasised the importance of meaningful youth participation in climate decision-making and the need to ensure that frontline voices are represented in global policy discussions. My contribution reinforced the principle that climate justice is not only an environmental issue but also a matter of human rights, social equity, and sustainable development.\n\nSpeaking at COP28 strengthened my commitment to advancing evidence-based, inclusive, and locally led climate solutions through international collaboration, policy advocacy, and youth leadership.",
-    highlights: [
-      "High-profile address on human rights, climate justice, and equity for developing states.",
-      "Demanded predictable climate finance for coastal communities.",
-      "Highlighted grassroots models developed across Bangladesh's coastal belt."
-    ],
-    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=1000&auto=format&fit=crop",
-    badge: "Keynote Speech",
-    featured: true
-  },
-
-  // 5. Climate Youth Engagement - Global Youth Forum
-  {
-    id: "eng-global-youth-forum",
-    slug: "climate-youth-engagement-global-forum",
-    title: "Climate Youth Engagement — Global Youth Forum (198 Countries)",
-    forum: "Global Youth Climate Assembly",
-    category: "Fellowship & Delegation",
-    year: 2023,
-    dates: "2023",
-    location: "International / Hybrid",
-    role: "Youth Envoy from Bangladesh",
-    summary: "Discussed and actively engaged with youth representatives from 198 countries, fostering dialogue on global climate action, sustainable development, and youth leadership.",
-    officialNarrative: "Discussed and actively engaged with youth representatives from 198 countries, fostering dialogue on global climate action, sustainable development, and youth leadership. Contributed to discussions on climate adaptation, climate finance, Loss and Damage, and the implementation of the Paris Agreement while exchanging knowledge and best practices across regions. Strengthened international collaboration by building partnerships with youth leaders, policymakers, UN representatives, and civil society organizations, advocating for inclusive, youth-led, and science-based climate solutions that address the priorities of the Global South and accelerate collective action toward a resilient and sustainable future.",
-    highlights: [
-      "Convened with delegates representing 198 countries across 5 continents.",
-      "Co-drafted global youth statement on Paris Agreement Article 6 & Adaptation.",
-      "Established South Asian youth coalition for Loss and Damage accountability."
-    ],
-    image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1000&auto=format&fit=crop",
-    badge: "198 Nations Envoy",
-    featured: true
-  },
-
-  // 6. Representing Bangladesh on the Global Stage (CVF Youth Fellow)
-  {
-    id: "eng-cvf-global-stage",
-    slug: "representing-bangladesh-cvf-fellow",
-    title: "Representing Bangladesh on the Global Stage (CVF Youth Fellow)",
-    forum: "Climate Vulnerable Forum (CVF) & V20",
-    category: "Fellowship & Delegation",
-    year: 2023,
-    dates: "2023 — 2024",
-    location: "Global / Multi-country",
-    role: "CVF Youth Fellow (Selected 12 of 7,265 Applicants)",
-    summary: "As one of only 12 Climate Vulnerable Forum (CVF) Youth Fellows selected from 7,265 applicants across 64 climate-vulnerable countries, amplifying frontline coastal voices in multilateral policy.",
-    officialNarrative: "Representing Bangladesh on the global stage has been a great honour and responsibility. As one of only 12 Climate Vulnerable Forum (CVF) Youth Fellows selected from 7,265 applicants across 64 climate-vulnerable countries, I had the opportunity to amplify the voices of communities most affected by climate change. The fellowship strengthened my knowledge of climate adaptation, resilience, climate diplomacy, and international policy while enabling me to engage with global experts and decision-makers. I proudly represented Bangladesh by advocating for climate justice, youth leadership, and locally led solutions, ensuring that the experiences and priorities of vulnerable coastal communities contribute to shaping global climate action.",
-    highlights: [
-      "Top 12 globally selected fellow from 7,265 applicants across 64 countries.",
-      "Formulated policy proposals for CVF Climate Prosperity Plans.",
-      "Direct engagement with global economists and climate envoys."
-    ],
-    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1000&auto=format&fit=crop",
-    badge: "CVF Fellow (12/7,265)",
-    featured: true
-  },
-
-  // 7. International Media Interview – Climate Negotiations
+  // 15. International Media Interview – Climate Negotiations
   {
     id: "eng-international-media",
     slug: "international-media-interview-negotiations",
@@ -405,73 +585,7 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: true
   },
 
-  // 8. Bilateral Meeting with the Prime Minister of the Netherlands
-  {
-    id: "eng-bilateral-netherlands",
-    slug: "bilateral-meeting-pm-netherlands",
-    title: "Bilateral Meeting with the Prime Minister of the Netherlands",
-    forum: "High-Level Bilateral Delegation",
-    category: "Bilateral & Ministerial",
-    year: 2022,
-    dates: "November 2022",
-    location: "Sharm el-Sheikh, Egypt",
-    role: "Youth Delegate & Policy Contributor",
-    summary: "High-level bilateral exchange on delta coalition governance, water management technologies, and Dutch-Bangladeshi adaptation knowledge exchange.",
-    highlights: [
-      "Discussed mutual delta management challenges and saline barrier engineering.",
-      "Advocated for Dutch support in youth climate technology incubators in Bangladesh.",
-      "Presented community mangrove protection findings directly to leadership."
-    ],
-    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1000&auto=format&fit=crop",
-    badge: "Head of State Meeting",
-    featured: true
-  },
-
-  // 9. Parliamentary meeting with the Egyptian Climate Ministry
-  {
-    id: "eng-parliamentary-egypt",
-    slug: "parliamentary-meeting-egyptian-ministry",
-    title: "Parliamentary Meeting with the Egyptian Climate Ministry",
-    forum: "COP27 Ministerial Inter-parliamentary Dialogue",
-    category: "Bilateral & Ministerial",
-    year: 2022,
-    dates: "November 2022",
-    location: "Sharm el-Sheikh, Egypt",
-    role: "Youth Envoy",
-    summary: "Bilateral consultative session with Egyptian COP27 host ministry officials on youth inclusivity in National Adaptation Plans (NAPs) and African-Asian south-south cooperation.",
-    highlights: [
-      "Consulted with Egyptian environment ministry leadership on host-presidency priorities.",
-      "Shared ESN youth mobilization methodologies with Middle East & North Africa delegations.",
-      "Promoted joint coastal resilience knowledge transfer."
-    ],
-    image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=1000&auto=format&fit=crop",
-    badge: "Ministerial Dialogue",
-    featured: false
-  },
-
-  // 10. Youth Negotiator – Bangladesh Government Youth Delegation
-  {
-    id: "eng-govt-delegation",
-    slug: "youth-negotiator-bangladesh-government-delegation",
-    title: "Youth Negotiator – Bangladesh Government Youth Delegation",
-    forum: "Ministry of Environment, Forest and Climate Change (MoEFCC)",
-    category: "Bilateral & Ministerial",
-    year: 2023,
-    dates: "2023",
-    location: "Dhaka & International",
-    role: "Youth Negotiator",
-    summary: "Selected as an official youth negotiator within the national delegation, tracking negotiations on adaptation finance and technology transfer.",
-    highlights: [
-      "Supported delegation background briefings on youth-centric climate indicators.",
-      "Tracked Article 7 adaptation communications and global goal on adaptation.",
-      "Bridged civil society recommendations with ministerial negotiating tracks."
-    ],
-    image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1000&auto=format&fit=crop",
-    badge: "Official Negotiator",
-    featured: true
-  },
-
-  // 11. Youth Negotiator – Global Goal on Adaptation (GGA) & Loss and Damage
+  // 16. Youth Negotiator – Global Goal on Adaptation (GGA) & Loss and Damage
   {
     id: "eng-gga-negotiator",
     slug: "youth-negotiator-gga-loss-damage",
@@ -483,6 +597,7 @@ export const initialEngagements: GlobalEngagement[] = [
     location: "Dubai, UAE",
     role: "Thematic Negotiator Observer",
     summary: "Tracking and formulating youth policy inputs for the UAE Framework for Global Climate Resilience (GGA) and the Loss & Damage Transitional Committee outcomes.",
+    officialNarrative: "Tracking and formulating youth policy inputs for the UAE Framework for Global Climate Resilience (GGA) and the Loss & Damage Transitional Committee outcomes. Formulated substantive language proposals on regional disaster indicators.",
     highlights: [
       "Analyzed targets across water security, ecosystem resilience, and infrastructure.",
       "Advocated for explicit youth and indigenous rights integration in GGA metrics.",
@@ -493,220 +608,7 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: false
   },
 
-  // 12. Speaking on Climate Adaptation and Resilience in South Asia- CEPCA 2024, Ottawa, Canada
-  {
-    id: "eng-cepca-ottawa",
-    slug: "speaking-climate-adaptation-south-asia-cepca-ottawa",
-    title: "Speaking on Climate Adaptation and Resilience in South Asia — CEPCA 2024",
-    forum: "Canada-East Asia/South Asia Policy Conference (CEPCA)",
-    category: "Speaking & Keynote",
-    year: 2024,
-    dates: "2024",
-    location: "Ottawa, Canada",
-    role: "Plenary Speaker",
-    summary: "Keynote presentation on regional disaster risk reduction, transboundary river management, and nature-based solutions tailored to the Bengal Delta.",
-    highlights: [
-      "Delivered analytical address to Canadian policymakers and academic experts.",
-      "Presented GIS-based flood exposure projections and grassroots adaptation examples.",
-      "Discussed bilateral climate adaptation funding partnerships."
-    ],
-    image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1000&auto=format&fit=crop",
-    badge: "CEPCA Ottawa",
-    featured: true
-  },
-
-  // 13. Climate Adaptation Team | CEPCA 2024, Ottawa, Canada
-  {
-    id: "eng-cepca-team",
-    slug: "climate-adaptation-team-cepca-ottawa",
-    title: "Climate Adaptation Team | CEPCA 2024, Ottawa, Canada",
-    forum: "CEPCA Delegation Taskforce",
-    category: "Fellowship & Delegation",
-    year: 2024,
-    dates: "2024",
-    location: "Ottawa, Canada",
-    role: "Team Lead & Rapporteur",
-    summary: "Led the climate adaptation working group, synthesizing policy recommendations on climate migration and municipal flood resilience.",
-    highlights: [
-      "Synthesized working paper on municipal resilient infrastructure.",
-      "Collaborated with international university institutes on coastal modeling."
-    ],
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop",
-    badge: "CEPCA Working Group",
-    featured: false
-  },
-
-  // 14. Speaking at the Summit of the Future | Advancing Climate Action for South Asia
-  {
-    id: "eng-summit-future-advancing",
-    slug: "speaking-summit-of-the-future-south-asia",
-    title: "Speaking at the Summit of the Future | Advancing Climate Action for South Asia",
-    forum: "United Nations Summit of the Future",
-    category: "Speaking & Keynote",
-    year: 2024,
-    dates: "September 2024",
-    location: "UN Headquarters, New York, USA",
-    role: "Youth Speaker & Delegate",
-    summary: "High-level address focusing on the Pact for the Future, intergenerational justice, and the existential climate risks faced by delta populations in South Asia.",
-    highlights: [
-      "Delivered keynote during the Summit of the Future Action Days at UN HQ.",
-      "Advocated for the Declaration on Future Generations to include binding climate safeguards.",
-      "Addressed international ambassadors and civil society directors."
-    ],
-    image: "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?q=80&w=1000&auto=format&fit=crop",
-    badge: "Summit of the Future",
-    featured: true
-  },
-
-  // 15. Representation at the 79th United Nations General Assembly (UNGA 79) | Climate Action in South Asia
-  {
-    id: "eng-unga79-representation",
-    slug: "representation-unga-79-south-asia",
-    title: "Representation at the 79th United Nations General Assembly (UNGA 79)",
-    forum: "United Nations General Assembly",
-    category: "UN Conference",
-    year: 2024,
-    dates: "September 2024",
-    location: "New York, USA",
-    role: "Official Youth Delegate",
-    summary: "Representing youth climate action and frontline delta communities during high-level UNGA 79 week deliberations, climate roundtables, and civil society summits.",
-    highlights: [
-      "Attended UNGA 79 plenary and high-level side sessions.",
-      "Engaged in bilateral meetings with international climate envoys.",
-      "Strengthened global youth solidarity on international climate justice."
-    ],
-    image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=1000&auto=format&fit=crop",
-    badge: "UNGA 79 Plenary",
-    featured: true
-  },
-
-  // 16. Speaking on Climate Adaptation and Loss & Damage | Summit of the Future
-  {
-    id: "eng-summit-future-loss-damage",
-    slug: "speaking-climate-adaptation-loss-damage-summit-future",
-    title: "Speaking on Climate Adaptation and Loss & Damage | Summit of the Future",
-    forum: "UN Headquarters Plenary Annex",
-    category: "Speaking & Keynote",
-    year: 2024,
-    dates: "September 2024",
-    location: "New York, USA",
-    role: "Panel Speaker",
-    summary: "Panel intervention addressing the financial mechanics required to rapidly disburse funds to vulnerable communities suffering non-economic loss and damage.",
-    highlights: [
-      "Emphasized non-economic loss including cultural heritage and displaced coastal lifestyles.",
-      "Called for direct grants over debt-creating loans in adaptation finance."
-    ],
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
-    badge: "Panel Intervention",
-    featured: false
-  },
-
-  // 17. Speaking at the Science -Policy Forum, Geneva | Global Action on Plastic Pollution
-  {
-    id: "eng-science-policy-geneva",
-    slug: "speaking-science-policy-forum-geneva-plastics",
-    title: "Speaking at the Science-Policy Forum, Geneva | Global Action on Plastic Pollution",
-    forum: "UNEP INC OEWG-3 Science Forum",
-    category: "Speaking & Keynote",
-    year: 2024,
-    dates: "June 2024",
-    location: "Geneva, Switzerland",
-    role: "Invited Speaker",
-    summary: "Delivered address on riverine plastic transport dynamics and the imperative of integrating informal waste pickers into the legally binding global plastics treaty.",
-    highlights: [
-      "Presented data from river cleanup operations in Dhaka and Chattogram.",
-      "Advocated for chemical transparency and polymer reduction in upstream manufacturing."
-    ],
-    image: "https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?q=80&w=1000&auto=format&fit=crop",
-    badge: "Geneva Forum",
-    featured: true
-  },
-
-  // 18. Climate Reality Leadership Corps Training | Representing Bangladesh
-  {
-    id: "eng-climate-reality-corps",
-    slug: "climate-reality-leadership-corps-training-bangladesh",
-    title: "Climate Reality Leadership Corps Training | Representing Bangladesh",
-    forum: "The Climate Reality Project (Founded by Al Gore)",
-    category: "Fellowship & Delegation",
-    year: 2023,
-    dates: "2023",
-    location: "Global / Hybrid",
-    role: "Certified Climate Reality Leader",
-    summary: "Completed rigorous international training in climate science communication, strategic campaigning, and public mobilization led by former US Vice President Al Gore.",
-    highlights: [
-      "Certified as a Climate Reality Leader to conduct grassroots public climate masterclasses.",
-      "Engaged in advanced workshops on renewable energy transition economics."
-    ],
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop",
-    badge: "Climate Reality",
-    featured: false
-  },
-
-  // 19. Climate Reality Leadership Corps Training | Learning, Leadership & Climate Action
-  {
-    id: "eng-climate-reality-action",
-    slug: "climate-reality-learning-leadership-action",
-    title: "Climate Reality Leadership Corps | Learning, Leadership & Climate Action",
-    forum: "Climate Reality Global Network",
-    category: "Fellowship & Delegation",
-    year: 2023,
-    dates: "2023",
-    location: "Global",
-    role: "Alumni Leader & Mentor",
-    summary: "Facilitated south-south peer exchange on accelerating decentralized renewable energy adoption in deltaic agrarian communities.",
-    highlights: [
-      "Trained 50+ young peer climate advocates across South Asia.",
-      "Developed presentation decks tailored to regional flood risk."
-    ],
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000&auto=format&fit=crop",
-    badge: "Peer Mentorship",
-    featured: false
-  },
-
-  // 20. Speaking on Climate Action Challenges in Bangladesh's Local Communities
-  {
-    id: "eng-speaking-local-challenges",
-    slug: "speaking-climate-action-challenges-bangladesh-communities",
-    title: "Speaking on Climate Action Challenges in Bangladesh's Local Communities",
-    forum: "South Asian Climate Resilience Dialogues",
-    category: "Speaking & Keynote",
-    year: 2023,
-    dates: "2023",
-    location: "Dhaka & International Virtual",
-    role: "Keynote Speaker",
-    summary: "Keynote examining real-world obstacles in coastal embankments, climate displacement, and practical barriers to accessing adaptation finance at the grassroots level.",
-    highlights: [
-      "Detailed the micro-level realities of seasonal floods in the northern haor regions.",
-      "Discussed how community-led innovations overcome bureaucratic funding delays."
-    ],
-    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=1000&auto=format&fit=crop",
-    badge: "Keynote Address",
-    featured: false
-  },
-
-  // 21. Speaking on Climate Action Challenges in South Asia
-  {
-    id: "eng-speaking-south-asia",
-    slug: "speaking-climate-action-challenges-south-asia",
-    title: "Speaking on Climate Action Challenges in South Asia",
-    forum: "Regional Environmental Leadership Colloquium",
-    category: "Speaking & Keynote",
-    year: 2023,
-    dates: "2023",
-    location: "Regional Platform",
-    role: "Invited Speaker",
-    summary: "Regional intervention focusing on cross-border glacier melt, monsoon unpredictability, and joint air pollution and plastic waste frameworks across South Asia.",
-    highlights: [
-      "Called for cross-border scientific data sharing for early warning systems.",
-      "Advocated for regional youth taskforces in SAARC and BIMSTEC."
-    ],
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
-    badge: "Regional Summit",
-    featured: false
-  },
-
-  // 22. Speaker – Coastal Youth Voices Side Event | UN-COP27
+  // 17. Speaker – Coastal Youth Voices Side Event | UN-COP27
   {
     id: "eng-coastal-youth-cop27",
     slug: "coastal-youth-voices-side-event-cop27",
@@ -718,6 +620,7 @@ export const initialEngagements: GlobalEngagement[] = [
     location: "Sharm el-Sheikh, Egypt",
     role: "Panelist & Youth Voice",
     summary: "Organized and spoke at the official side event dedicated to amplifying lived experiences from coastal delta youth confronting cyclone surges and salinity.",
+    officialNarrative: "Organized and spoke at the official side event dedicated to amplifying lived experiences from coastal delta youth confronting cyclone surges and salinity. Engaged ministers and international NGO leaders on rapid-deployment community grants.",
     highlights: [
       "Showcased documentary photo evidence of cyclone aftermath in Satkhira.",
       "Engaged in dialogue with European and island state ministers on adaptation loss."
@@ -727,11 +630,80 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: true
   },
 
-  // 23. Youth Collaboration for Environmental Advocacy and Renewable Energy Adoption
+  // 18. Bilateral Meeting with the Prime Minister of the Netherlands
+  {
+    id: "eng-bilateral-netherlands",
+    slug: "bilateral-meeting-pm-netherlands",
+    title: "Bilateral Meeting with the Prime Minister of the Netherlands",
+    forum: "High-Level Bilateral Delegation",
+    category: "Bilateral & Ministerial",
+    year: 2022,
+    dates: "November 2022",
+    location: "Sharm el-Sheikh, Egypt",
+    role: "Youth Delegate & Policy Contributor",
+    summary: "High-level bilateral exchange on delta coalition governance, water management technologies, and Dutch-Bangladeshi adaptation knowledge exchange.",
+    officialNarrative: "High-level bilateral exchange with Prime Minister Mark Rutte of the Netherlands on delta coalition governance, nature-based water management technologies, and Dutch-Bangladeshi knowledge exchange for frontline delta defense.",
+    highlights: [
+      "Discussed mutual delta management challenges and saline barrier engineering.",
+      "Advocated for Dutch support in youth climate technology incubators in Bangladesh.",
+      "Presented community mangrove protection findings directly to leadership."
+    ],
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1000&auto=format&fit=crop",
+    badge: "Head of State Meeting",
+    featured: true
+  },
+
+  // 19. Climate Youth Engagement - Global Youth Forum
+  {
+    id: "eng-global-youth-forum",
+    slug: "climate-youth-engagement-global-forum",
+    title: "Climate Youth Engagement — Global Youth Forum (198 Countries)",
+    forum: "Global Youth Climate Assembly",
+    category: "Fellowship & Delegation",
+    year: 2023,
+    dates: "2023",
+    location: "International / Hybrid",
+    role: "Youth Envoy from Bangladesh",
+    summary: "Discussed and actively engaged with youth representatives from 198 countries, fostering dialogue on global climate action, sustainable development, and youth leadership.",
+    officialNarrative: "Discussed and actively engaged with youth representatives from 198 countries, fostering dialogue on global climate action, sustainable development, and youth leadership. Contributed to discussions on climate adaptation, climate finance, Loss and Damage, and the implementation of the Paris Agreement while exchanging knowledge and best practices across regions. Strengthened international collaboration by building partnerships with youth leaders, policymakers, UN representatives, and civil society organizations, advocating for inclusive, youth-led, and science-based climate solutions that address the priorities of the Global South and accelerate collective action toward a resilient and sustainable future.",
+    highlights: [
+      "Convened with delegates representing 198 countries across 5 continents.",
+      "Co-drafted global youth statement on Paris Agreement Article 6 & Adaptation.",
+      "Established South Asian youth coalition for Loss and Damage accountability."
+    ],
+    image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1000&auto=format&fit=crop",
+    badge: "198 Nations Envoy",
+    featured: true
+  },
+
+  // 20. Parliamentary meeting with the Egyptian Climate Ministry
+  {
+    id: "eng-parliamentary-egypt",
+    slug: "parliamentary-meeting-egyptian-ministry",
+    title: "Parliamentary Meeting with the Egyptian Climate Ministry",
+    forum: "COP27 Ministerial Inter-parliamentary Dialogue",
+    category: "Bilateral & Ministerial",
+    year: 2022,
+    dates: "November 2022",
+    location: "Sharm el-Sheikh, Egypt",
+    role: "Youth Envoy",
+    summary: "Bilateral consultative session with Egyptian COP27 host ministry officials on youth inclusivity in National Adaptation Plans (NAPs) and African-Asian south-south cooperation.",
+    officialNarrative: "Bilateral consultative session with Egyptian COP27 host ministry officials on youth inclusivity in National Adaptation Plans (NAPs) and African-Asian south-south cooperation. Discussed regional climate resilience and youth mobilization mechanisms.",
+    highlights: [
+      "Consulted with Egyptian environment ministry leadership on host-presidency priorities.",
+      "Shared ESN youth mobilization methodologies with Middle East & North Africa delegations.",
+      "Promoted joint coastal resilience knowledge transfer."
+    ],
+    image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=1000&auto=format&fit=crop",
+    badge: "Ministerial Dialogue",
+    featured: false
+  },
+
+  // 21. Youth Collaboration for Environmental Advocacy and Renewable Energy Adoption
   {
     id: "eng-youth-collab-renewable",
     slug: "youth-collaboration-environmental-advocacy-renewable-energy",
-    title: "Youth Collaboration for Environmental Advocacy & Renewable Energy Adoption",
+    title: "Youth Collaboration for Environmental Advocacy and Renewable Energy Adoption",
     forum: "Clean Energy Youth Coalition",
     category: "Fellowship & Delegation",
     year: 2023,
@@ -739,16 +711,40 @@ export const initialEngagements: GlobalEngagement[] = [
     location: "Dhaka, Bangladesh",
     role: "Co-Convener",
     summary: "Convened clean energy innovators and student engineers to advocate for rooftop solar incentives, smart grid pilots, and just energy transitions.",
+    officialNarrative: "Convened clean energy innovators and student engineers to advocate for rooftop solar incentives, smart grid pilots, and just energy transitions in coastal and urban communities across Bangladesh.",
     highlights: [
       "Formulated policy recommendations submitted to energy regulatory bodies.",
       "Facilitated university workshops on solar mini-grids for remote river islands."
     ],
-    image: "https://images.unsplash.com/photo-1509391365360-2e959784a276?q=80&w=1000&auto=format&fit=crop",
+    image: "",
     badge: "Clean Energy",
     featured: false
   },
 
-  // 24. Speaking on Health Challenges Facing Women in Coastal Bangladesh
+  // 22. Speaking on Climate Justice at COP28
+  {
+    id: "eng-climate-justice-cop28",
+    slug: "speaking-climate-justice-cop28",
+    title: "Speaking on Climate Justice at COP28",
+    forum: "UNFCCC COP28 Plenary / Pavilion",
+    category: "Speaking & Keynote",
+    year: 2023,
+    dates: "December 2023",
+    location: "Dubai, UAE",
+    role: "Keynote Speaker",
+    summary: "Speaking on the international stage about climate justice, advocating for equitable and inclusive climate action for the world's most vulnerable communities.",
+    officialNarrative: "At the 28th United Nations Climate Change Conference (COP28), I had the privilege of speaking on the international stage about climate justice, advocating for equitable and inclusive climate action for the world's most vulnerable communities. My intervention highlighted the disproportionate impacts of climate change on developing countries, particularly coastal and climate-vulnerable regions, while calling for stronger commitments to climate finance, adaptation, and loss and damage.\n\nDrawing on my experience working with youth, local communities, and environmental organisations in Bangladesh, I emphasised the importance of meaningful youth participation in climate decision-making and the need to ensure that frontline voices are represented in global policy discussions. My contribution reinforced the principle that climate justice is not only an environmental issue but also a matter of human rights, social equity, and sustainable development.\n\nSpeaking at COP28 strengthened my commitment to advancing evidence-based, inclusive, and locally led climate solutions through international collaboration, policy advocacy, and youth leadership.",
+    highlights: [
+      "High-profile address on human rights, climate justice, and equity for developing states.",
+      "Demanded predictable climate finance for coastal communities.",
+      "Highlighted grassroots models developed across Bangladesh's coastal belt."
+    ],
+    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=1000&auto=format&fit=crop",
+    badge: "Keynote Speech",
+    featured: true
+  },
+
+  // 23. Speaking health Challenges Facing Women in Coastal Bangladesh
   {
     id: "eng-speaking-health-women",
     slug: "speaking-health-challenges-women-coastal-bangladesh",
@@ -760,6 +756,7 @@ export const initialEngagements: GlobalEngagement[] = [
     location: "International Platform",
     role: "Invited Keynote Speaker",
     summary: "Elevating the intersection of saltwater intrusion, reproductive health crises, and water collection burdens on coastal rural women.",
+    officialNarrative: "Keynote presentation elevating the intersection of saltwater intrusion, reproductive health crises, and daily water collection burdens on coastal rural women in southwest Bangladesh. Urged development partners to allocate dedicated gender-responsive adaptation grants.",
     highlights: [
       "Presented epidemiological data on hypertension and preeclampsia caused by drinking saline water.",
       "Demanded gender-responsive climate adaptation budgets for community desalination filters."
@@ -769,11 +766,11 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: true
   },
 
-  // 25. Empowering Coastal Youth for Climate Action and Resilience
+  // 24. Empowering Coastal Youth for Climate Action and Resilience
   {
     id: "eng-empowering-coastal-youth",
     slug: "empowering-coastal-youth-climate-action",
-    title: "Empowering Coastal Youth for Climate Action & Resilience",
+    title: "Empowering Coastal Youth for Climate Action and Resilience",
     forum: "National Youth Climate Assembly",
     category: "Speaking & Keynote",
     year: 2023,
@@ -781,6 +778,7 @@ export const initialEngagements: GlobalEngagement[] = [
     location: "Khulna, Bangladesh",
     role: "Lead Speaker & Facilitator",
     summary: "Keynote address inspiring 600+ young student delegates to transition from passive awareness to active community disaster monitoring and ecosystem restoration.",
+    officialNarrative: "Keynote address inspiring 600+ young student delegates to transition from passive awareness to active community disaster monitoring and ecosystem restoration across vulnerable coastal unions.",
     highlights: [
       "Launched the Coastal Youth Volunteer Cadre across 8 unions.",
       "Conducted GIS mangrove health monitoring workshop."
@@ -790,7 +788,7 @@ export const initialEngagements: GlobalEngagement[] = [
     featured: false
   },
 
-  // 26. Representing Bangladesh's Coastal Communities on the Global Stage
+  // 25. Representing Bangladesh's Coastal Communities on the Global Stage
   {
     id: "eng-representing-coastal-communities",
     slug: "representing-bangladesh-coastal-communities-global-stage",
@@ -802,6 +800,7 @@ export const initialEngagements: GlobalEngagement[] = [
     location: "Global Summits",
     role: "International Climate Delegate",
     summary: "Consistently bringing authentic, verified grassroots narratives from coastal villages of Satkhira, Bagerhat, and Barguna to high-level international negotiation rooms.",
+    officialNarrative: "Consistently bringing authentic, verified grassroots narratives from coastal villages of Satkhira, Bagerhat, and Barguna to high-level international negotiation rooms. Grounding high-level diplomatic policy in frontline delta reality.",
     highlights: [
       "Represented frontline community testimonials across UN and ministerial forums.",
       "Insisted on direct locally led adaptation mechanisms in multilateral fund governance."
@@ -809,6 +808,29 @@ export const initialEngagements: GlobalEngagement[] = [
     image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000&auto=format&fit=crop",
     badge: "Grassroots Representation",
     featured: false
+  },
+
+  // 26. Representing Bangladesh on the Global Stage
+  {
+    id: "eng-cvf-global-stage",
+    slug: "representing-bangladesh-cvf-fellow",
+    title: "Representing Bangladesh on the Global Stage",
+    forum: "Climate Vulnerable Forum (CVF) & V20",
+    category: "Fellowship & Delegation",
+    year: 2023,
+    dates: "2023 — 2024",
+    location: "Global / Multi-country",
+    role: "CVF Youth Fellow (Selected 12 of 7,265 Applicants)",
+    summary: "As one of only 12 Climate Vulnerable Forum (CVF) Youth Fellows selected from 7,265 applicants across 64 climate-vulnerable countries, I had the opportunity to amplify the voices of communities most affected by climate change.",
+    officialNarrative: "Representing Bangladesh on the global stage has been a great honour and responsibility. As one of only 12 Climate Vulnerable Forum (CVF) Youth Fellows selected from 7,265 applicants across 64 climate-vulnerable countries, I had the opportunity to amplify the voices of communities most affected by climate change. The fellowship strengthened my knowledge of climate adaptation, resilience, climate diplomacy, and international policy while enabling me to engage with global experts and decision-makers. I proudly represented Bangladesh by advocating for climate justice, youth leadership, and locally led solutions, ensuring that the experiences and priorities of vulnerable coastal communities contribute to shaping global climate action.",
+    highlights: [
+      "Top 12 globally selected fellow from 7,265 applicants across 64 countries.",
+      "Formulated policy proposals for CVF Climate Prosperity Plans.",
+      "Direct engagement with global economists and climate envoys."
+    ],
+    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1000&auto=format&fit=crop",
+    badge: "CVF Fellow (12/7,265)",
+    featured: true
   },
 
   // 27. Project Presentation: Empowering Coastal Women Through Sustainable Product Development
@@ -823,6 +845,7 @@ export const initialEngagements: GlobalEngagement[] = [
     location: "Dhaka & International Hybrid",
     role: "Project Presenter & Innovator",
     summary: "Comprehensive showcase of upcycling and circular craft initiatives empowering coastal women impacted by salinity, turning natural reed fibers into sustainable export-grade products.",
+    officialNarrative: "Comprehensive showcase of upcycling and circular craft initiatives empowering coastal women impacted by salinity, turning natural reed fibers into sustainable export-grade products, strengthening financial independence and climate adaptation resilience.",
     highlights: [
       "Presented economic model for alternative livelihoods in climate-displaced households.",
       "Exhibited upcycled mangrove honey and organic packaging micro-enterprises."
@@ -909,7 +932,6 @@ export const initialAwards: Award[] = [
     category: "Innovation",
     description: "Awarded for exceptional community innovation in developing community-based mangrove restoration bio-fences that combine nature-based infrastructure with localized GIS risk mapping.",
     selectionCriteria: "Evaluated by a national panel of climate scientists, civil society leaders, and government specialists on criteria of scalability, cost efficiency, and grassroots impact.",
-    verificationUrl: "https://example.org/verify-award-esn",
     badgeText: "National Distinction"
   },
   {
@@ -1153,15 +1175,15 @@ export const initialInquiries: ContactInquiry[] = [
 ];
 
 export const initialPageSections: PageSectionConfig[] = [
-  { id: "hero", name: "Hero Section", isEnabled: true, order: 1, customHeading: "Advancing Climate Action. Empowering the Next Generation." },
-  { id: "metrics", name: "Impact Metrics at a Glance", isEnabled: true, order: 2, customHeading: "Measurable Grassroots & Multilateral Impact" },
-  { id: "about", name: "About & Core Mission", isEnabled: true, order: 3, customHeading: "Climate Leadership Grounded in Grassroots Reality" },
-  { id: "focus", name: "Focus Areas Pathways", isEnabled: true, order: 4, customHeading: "Strategic Pillars of Action" },
-  { id: "representation", name: "Global Climate Representation", isEnabled: true, order: 5, customHeading: "Multilateral Advocacy & UN Representation" },
-  { id: "projects", name: "Featured Impact Projects", isEnabled: true, order: 6, customHeading: "Field Case Studies & Innovations" },
-  { id: "awards", name: "Honors & Distinctions", isEnabled: true, order: 7, customHeading: "Verified Awards & Fellowships" },
-  { id: "media", name: "Media, Speeches & Publications", isEnabled: true, order: 8, customHeading: "Insights, Speeches & Policy Briefs" },
-  { id: "cta", name: "Collaboration Call-to-Action", isEnabled: true, order: 9, customHeading: "Partner With Imran Hossain" }
+  { id: "hero", name: "Hero Section", isEnabled: true, order: 1 },
+  { id: "metrics", name: "Impact Metrics at a Glance", isEnabled: true, order: 2 },
+  { id: "about", name: "About & Core Mission", isEnabled: true, order: 3 },
+  { id: "focus", name: "Focus Areas Pathways", isEnabled: true, order: 4 },
+  { id: "representation", name: "Global Climate Representation", isEnabled: true, order: 5 },
+  { id: "projects", name: "Featured Impact Projects", isEnabled: true, order: 6 },
+  { id: "awards", name: "Honors & Distinctions", isEnabled: true, order: 7 },
+  { id: "media", name: "Media, Speeches & Publications", isEnabled: true, order: 8 },
+  { id: "cta", name: "Collaboration Call-to-Action", isEnabled: true, order: 9 }
 ];
 
 export const initialSiteSettings: SiteSettings = {
@@ -1171,7 +1193,7 @@ export const initialSiteSettings: SiteSettings = {
   contactEmail: "connect@imranhossain.org",
   announcement: {
     enabled: true,
-    text: "Just Concluded: Youth representation at UNGA 79 & Summit of the Future in New York.",
+    text: "UNGA 79 and Summit of the Future · New York, 2024",
     linkUrl: "/global-representation",
     badge: "Global Update"
   },

@@ -48,7 +48,7 @@ export const GlobalRepPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-ivory-200 py-12 md:py-20">
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeader
+        <SectionHeader as="h1"
           badge="Multilateral Portfolios"
           title="Global Climate Representation & Delegations"
           subtitle="Documenting 27 international delegations, United Nations summits, bilateral head-of-state meetings, and keynote addresses representing Bangladesh and the Global South."
@@ -76,7 +76,15 @@ export const GlobalRepPage: React.FC = () => {
                 {years.map(yr => (
                   <button
                     key={yr}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => setSelectedYear(yr)}
+                    onKeyDown={event => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setSelectedYear(yr);
+                      }
+                    }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       selectedYear === yr
                         ? 'bg-forest-800 text-ivory-100'
@@ -121,7 +129,7 @@ export const GlobalRepPage: React.FC = () => {
 
         {/* Results Counter */}
         <div className="flex items-center justify-between text-xs text-charcoal-600 px-1 font-mono">
-          <span>Showing {filtered.length} of {engagements.length} verified global posts</span>
+          <span>Showing {filtered.length} of {engagements.length} global posts</span>
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
@@ -137,16 +145,25 @@ export const GlobalRepPage: React.FC = () => {
           {filtered.map(eng => (
             <div
               key={eng.id}
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedEng(eng)}
+              onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setSelectedEng(eng);
+                }
+              }}
               className="bg-white rounded-3xl overflow-hidden border border-ivory-300 hover:border-forest-700 hover:shadow-elevated transition-luxury cursor-pointer group flex flex-col justify-between"
             >
               <div>
                 <div className="aspect-[16/10] overflow-hidden relative bg-forest-950">
-                  <img
+                  {eng.image && <img
+                    loading="lazy"
                     src={eng.image}
                     alt={eng.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
+                  />}
                   <div className="absolute top-3 left-3 bg-forest-900/90 backdrop-blur-sm px-2.5 py-1 rounded text-[10px] font-bold text-gold-300 border border-gold-400/20">
                     {eng.badge}
                   </div>
@@ -194,13 +211,13 @@ export const GlobalRepPage: React.FC = () => {
             badge={selectedEng.badge}
           >
             <div className="space-y-6">
-              <div className="aspect-[16/9] rounded-xl overflow-hidden bg-forest-950">
+              {selectedEng.image && <div className="aspect-[16/9] rounded-xl overflow-hidden bg-forest-950">
                 <img
                   src={selectedEng.image}
                   alt={selectedEng.title}
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </div>}
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-ivory-100 rounded-xl text-xs">
                 <div>

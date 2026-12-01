@@ -1,201 +1,109 @@
 import React from 'react';
+import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { useCMS } from '../context/CMSContext';
-import { SectionHeader } from '../components/common/SectionHeader';
-import {
-  Download,
-  ArrowUpRight,
-  ShieldCheck,
-  Award,
-  Globe,
-  MapPin,
-  Calendar,
-  Sparkles,
-  Users,
-  Compass
-} from 'lucide-react';
 
-interface AboutPageProps {
-  navigate: (path: string) => void;
-}
-
-export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
-  const { profile, metrics } = useCMS();
+export const AboutPage: React.FC = () => {
+  const { profile } = useCMS();
+  const portrait = profile.secondaryPortraitUrl || profile.portraitUrl || '/aboutme.avif';
+  const fieldPhotos = (profile.aboutImages || []).filter(
+    image => image.url && image.url !== portrait && !image.url.includes('images.unsplash.com/')
+  );
+  const photos = fieldPhotos.length ? fieldPhotos : [{
+    url: '/cover.avif',
+    caption: 'UN climate negotiations with the CVF and V20 delegation.',
+  }];
 
   return (
-    <div className="min-h-screen bg-ivory-200 py-12 md:py-20">
-      <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
-        
-        {/* Top Header & Portrait Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-800 text-gold-300 text-xs font-semibold uppercase tracking-wider">
-              <span>Biography & Leadership</span>
-            </div>
-
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-forest-900 leading-tight">
-              About Imran Hossain
+    <div className="bg-ivory-100">
+      <section className="bg-forest-900 text-ivory-100">
+        <div className="mx-auto grid max-w-site items-center gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.15fr_0.85fr] md:py-16 lg:gap-20 lg:px-12 lg:py-20">
+          <div className="max-w-2xl">
+            <h1 className="font-serif text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+              {profile.aboutHeadline || `About ${profile.name}`}
             </h1>
-
-            <p className="text-xl text-charcoal-700 font-light leading-relaxed">
-              Climate negotiator, environmental innovator, and President of Environmental Shapers Network (ESN).
+            <p className="mt-5 max-w-lg border-l-2 border-gold-400 pl-4 font-serif text-2xl leading-snug text-gold-200 sm:text-3xl">
+              {profile.aboutIntro || 'Bringing Bangladesh’s community climate work into global policy discussions.'}
             </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-ivory-300 text-xs text-charcoal-700 shadow-sm">
-                <MapPin className="w-4 h-4 text-forest-800" />
-                <span>Based in Dhaka, Bangladesh</span>
-              </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-ivory-300 text-xs text-charcoal-700 shadow-sm">
-                <Globe className="w-4 h-4 text-forest-800" />
-                <span>UN Climate Delegate (COP27 & COP28)</span>
-              </div>
-            </div>
-
-            <div className="pt-4 flex flex-wrap gap-4">
-              <a
-                href={profile.cvUrl}
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert("Imran Hossain's complete official curriculum vitae and verified credentials dossier will download. (In production, links to /assets/imran-hossain-profile.pdf)");
-                }}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-forest-800 text-ivory-100 font-semibold text-sm hover:bg-forest-900 shadow-md transition-all"
-              >
-                <Download className="w-4 h-4 text-gold-400" />
-                <span>Download Executive Profile (PDF)</span>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-sage-200">
+              {profile.titles.slice(1, 3).join(" · ") || profile.titles[0]}
+            </p>
+            {profile.location && (
+              <p className="mt-4 flex items-center gap-2 text-sm text-sage-200">
+                <MapPin size={16} className="text-gold-300" aria-hidden="true" />
+                {profile.location}
+              </p>
+            )}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href="/projects" className="inline-flex items-center gap-2 rounded-lg bg-ivory-100 px-5 py-3 text-sm font-bold text-forest-900 hover:bg-gold-100">
+                Explore projects <ArrowRight size={16} aria-hidden="true" />
               </a>
-
-              <button
-                onClick={() => navigate('/contact')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-forest-800/40 text-forest-900 font-semibold text-sm hover:bg-ivory-100 transition-all shadow-sm"
-              >
-                <span>Request Keynote or Advisory</span>
-              </button>
+              {profile.cvUrl && !profile.cvUrl.startsWith('#') && (
+                <a href={profile.cvUrl} className="inline-flex items-center gap-2 text-sm font-semibold text-ivory-100 underline decoration-gold-400 underline-offset-4 hover:text-gold-200">
+                  Read CV <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+              <a href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-ivory-100 underline decoration-gold-400 underline-offset-4 hover:text-gold-200">
+                Get in touch <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </div>
           </div>
-
-          <div className="lg:col-span-5">
-            <div className="bg-white p-3 rounded-2xl shadow-elevated border border-ivory-300 overflow-hidden">
-              <div className="aspect-[4/5] rounded-xl overflow-hidden bg-forest-900 relative">
-                <img
-                  src={profile.secondaryPortraitUrl || profile.portraitUrl}
-                  alt={profile.name}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent"></div>
-                <div className="absolute bottom-4 left-4 right-4 text-white text-xs">
-                  <span className="font-serif text-lg font-bold block">{profile.name}</span>
-                  <span className="text-sage-200">Speaking on Climate Resilience & Intergenerational Equity</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Full Biography Narrative */}
-        <div className="bg-white p-8 md:p-12 rounded-3xl border border-ivory-300 shadow-sm space-y-6 max-w-4xl mx-auto">
-          <SectionHeader
-            badge="Narrative"
-            title="A journey rooted in delta resilience"
-            subtitle="Bridging vulnerable delta communities with international climate governance."
+          <img
+            src={portrait}
+            alt={profile.name}
+            fetchPriority="high"
+            className="aspect-[4/3] w-full rounded-xl border border-gold-400/35 bg-forest-950 object-cover object-top sm:aspect-[5/4] md:aspect-[4/5]"
           />
+        </div>
+      </section>
 
-          <div className="space-y-6 text-charcoal-700 text-base md:text-lg leading-relaxed">
-            {profile.bioFull.map((para, idx) => (
-              <p key={idx}>{para}</p>
+      <div className="mx-auto max-w-site space-y-16 px-5 py-14 sm:px-8 md:space-y-20 md:py-20 lg:px-12">
+        <section aria-labelledby="about-bio" className="grid gap-6 border-b border-ivory-400 pb-12 md:grid-cols-[1fr_2fr] md:gap-12 md:pb-16">
+          <h2 id="about-bio" className="max-w-xs font-serif text-4xl leading-tight tracking-tight text-forest-900 lg:text-5xl">
+            From local adaptation to global policy
+          </h2>
+          <div className="max-w-[68ch] space-y-4 text-base leading-relaxed text-charcoal-700 md:text-lg md:leading-relaxed">
+            {profile.bioFull.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            <div className="flex flex-wrap gap-x-6 gap-y-3 pt-2 text-sm font-bold text-forest-800">
+              <a href="/experience" className="underline underline-offset-4 hover:text-forest-600">Career timeline</a>
+              <a href="/global-representation" className="underline underline-offset-4 hover:text-forest-600">Global engagements</a>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-field" className="space-y-6">
+          <h2 id="about-field" className="font-serif text-4xl tracking-tight text-forest-900">Climate work in photos</h2>
+          <div className={photos.length === 1 ? 'max-w-4xl' : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'}>
+            {photos.map(photo => (
+              <figure key={photo.url}>
+                <img src={photo.url} alt={photo.caption} loading="lazy" className="aspect-[16/9] w-full rounded-xl bg-forest-950 object-cover" />
+                <figcaption className="mt-3 text-sm leading-relaxed text-charcoal-600">{photo.caption}</figcaption>
+              </figure>
             ))}
           </div>
+        </section>
 
-          <div className="p-6 bg-ivory-100 rounded-2xl border-l-4 border-gold-500 my-8">
-            <p className="font-serif italic text-lg text-forest-900 leading-snug">
-              “True climate resilience cannot be engineered from diplomatic boardrooms alone. It demands scientific precision on the ground and an unyielding commitment to listen to the communities living at the water’s edge.”
-            </p>
-            <span className="block mt-2 text-xs font-bold uppercase tracking-wider text-charcoal-500">
-              — Imran Hossain, Address at Summit of the Future Side Dialogue
-            </span>
-          </div>
-        </div>
-
-        {/* Mission & Vision */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-forest-900 text-ivory-100 p-8 md:p-10 rounded-3xl border border-forest-800 space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-forest-800 flex items-center justify-center text-gold-400 font-mono text-sm font-bold">
-              01
+        <section aria-labelledby="about-approach" className="grid gap-8 rounded-2xl bg-sage-100 p-6 sm:p-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12 lg:p-12">
+          <div className="space-y-6">
+            <h2 id="about-approach" className="font-serif text-4xl tracking-tight text-forest-900">Mission and vision</h2>
+            <div className="space-y-4 text-sm leading-relaxed text-charcoal-700 sm:text-base">
+              <p><strong className="text-forest-900">Mission.</strong> {profile.mission}</p>
+              <p><strong className="text-forest-900">Vision.</strong> {profile.vision}</p>
             </div>
-            <h3 className="font-serif text-2xl font-bold text-white">Our Mission</h3>
-            <p className="text-sm md:text-base text-sage-200 leading-relaxed">
-              {profile.mission}
-            </p>
           </div>
-
-          <div className="bg-forest-950 text-ivory-100 p-8 md:p-10 rounded-3xl border border-forest-800 space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-forest-900 flex items-center justify-center text-gold-400 font-mono text-sm font-bold">
-              02
+          {profile.values.length > 0 && (
+            <div className="border-t border-sage-300 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <h3 className="font-serif text-2xl text-forest-900">Leadership principles</h3>
+              <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                {profile.values.map(value => (
+                  <li key={value.title}>
+                    <h4 className="text-sm font-bold text-forest-900">{value.title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-charcoal-700">{value.desc}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h3 className="font-serif text-2xl font-bold text-white">Our Vision</h3>
-            <p className="text-sm md:text-base text-sage-200 leading-relaxed">
-              {profile.vision}
-            </p>
-          </div>
-        </div>
-
-        {/* Documentary Photography in Action */}
-        <div>
-          <SectionHeader
-            badge="Field & Summits in Action"
-            title="Grassroots Mobilization Meets Multilateral Diplomacy"
-            subtitle="Photographic documentation spanning frontline vulnerable riverbanks across Bangladesh to international UN negotiation pavilions."
-            centered
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {(profile.aboutImages || []).map((img, idx) => (
-              <div key={idx} className="bg-white rounded-2xl overflow-hidden border border-ivory-300 shadow-sm group">
-                <div className="aspect-[16/11] overflow-hidden relative bg-forest-950">
-                  <img
-                    src={img.url}
-                    alt={img.caption}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-4 text-xs text-charcoal-700 font-medium">
-                  {img.caption}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Core Principles & Values */}
-        <div>
-          <SectionHeader
-            badge="Principles"
-            title="Core leadership values"
-            subtitle="The fundamental convictions guiding our policy advocacy and field deployments."
-            centered
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {profile.values.map((val, idx) => (
-              <div
-                key={idx}
-                className="bg-white p-6 rounded-2xl border border-ivory-300 hover:border-forest-700/40 hover:shadow-subtle transition-luxury flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-9 h-9 rounded-xl bg-sage-100 text-forest-900 font-mono text-xs font-bold flex items-center justify-center mb-4">
-                    {idx + 1}
-                  </div>
-                  <h4 className="font-serif text-xl font-bold text-forest-900 mb-2">
-                    {val.title}
-                  </h4>
-                  <p className="text-xs text-charcoal-600 leading-relaxed">
-                    {val.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
+          )}
+        </section>
       </div>
     </div>
   );

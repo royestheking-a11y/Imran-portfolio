@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Sparkles,
   Globe,
-  Sliders,
   ChevronDown
 } from 'lucide-react';
 
@@ -49,11 +48,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
 
   const allNavLinks = [...navLinks, ...secondaryNavLinks];
 
-  const handleNavClick = (path: string) => {
+  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!path.startsWith('/') || path.startsWith('//') || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     navigate(path);
     setMobileMenuOpen(false);
     setMoreDropdownOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const isCurrentActive = (path: string) => {
@@ -68,20 +68,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
       {settings.announcement?.enabled && (
         <div className="bg-forest-900 text-ivory-200 text-xs py-2 px-4 border-b border-forest-700/50">
           <div className="max-w-site mx-auto flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
-              <span className="bg-gold-400 text-forest-950 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="hidden sm:inline bg-gold-400 text-forest-950 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0">
                 {settings.announcement.badge || 'Summit'}
               </span>
-              <span className="truncate">{settings.announcement.text}</span>
+              <span className="leading-snug">{settings.announcement.text}</span>
             </div>
             {settings.announcement.linkUrl && (
-              <button
-                onClick={() => handleNavClick(settings.announcement.linkUrl)}
+              <a
+                href={settings.announcement.linkUrl}
+                onClick={event => handleNavClick(event, settings.announcement.linkUrl)}
                 className="flex items-center gap-1 text-gold-300 hover:text-white font-medium shrink-0 transition-colors underline-offset-2 hover:underline"
               >
                 <span>Read Dispatch</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+              </a>
             )}
           </div>
         </div>
@@ -97,9 +98,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
       >
         <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Brand Identity */}
-          <button
-            onClick={() => handleNavClick('/')}
-            className="text-left group focus:outline-none"
+          <a
+            href={'/'}
+            onClick={event => handleNavClick(event, '/')}
+            className="text-left group shrink-0"
             aria-label="Go to Imran Hossain homepage"
           >
             <div className="flex items-center gap-2.5">
@@ -107,24 +109,26 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
                 IH
               </div>
               <div>
-                <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forest-900 block leading-tight">
+                <span className="font-serif text-base sm:text-2xl font-bold tracking-tight text-forest-900 block leading-tight">
                   {profile.name}
                 </span>
-                <span className="text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-charcoal-500 block">
+                <span className="hidden sm:block text-xs font-semibold tracking-widest uppercase text-charcoal-500">
                   Climate Leadership · ESN
                 </span>
               </div>
             </div>
-          </button>
+          </a>
 
           {/* Desktop Navigation Links */}
           <div className="hidden xl:flex items-center gap-1 text-sm font-medium text-charcoal-700">
             {navLinks.map((link) => {
               const active = isCurrentActive(link.path);
               return (
-                <button
+                <a
                   key={link.path}
-                  onClick={() => handleNavClick(link.path)}
+                  aria-current={currentPath === link.path ? 'page' : undefined}
+                  href={link.path}
+                  onClick={event => handleNavClick(event, link.path)}
                   className={`px-3 py-2 rounded-lg transition-colors relative ${
                     active
                       ? 'text-forest-900 font-semibold bg-sage-200/60'
@@ -135,13 +139,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
                   {active && (
                     <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-forest-800 rounded-full"></span>
                   )}
-                </button>
+                </a>
               );
             })}
 
             {/* More dropdown */}
             <div className="relative">
               <button
+                aria-expanded={moreDropdownOpen}
                 onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
                 className={`px-3 py-2 rounded-lg transition-colors flex items-center gap-1 ${
                   secondaryNavLinks.some(l => isCurrentActive(l.path))
@@ -156,12 +161,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
               {moreDropdownOpen && (
                 <div
                   className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-elevated border border-ivory-300 py-2 z-50 animate-fadeIn"
-                  onMouseLeave={() => setMoreDropdownOpen(false)}
                 >
                   {secondaryNavLinks.map((item) => (
-                    <button
+                    <a
                       key={item.path}
-                      onClick={() => handleNavClick(item.path)}
+                      href={item.path}
+                      onClick={event => handleNavClick(event, item.path)}
                       className={`w-full text-left px-4 py-2 text-sm transition-colors block ${
                         isCurrentActive(item.path)
                           ? 'text-forest-800 font-semibold bg-ivory-100'
@@ -169,7 +174,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
                       }`}
                     >
                       {item.label}
-                    </button>
+                    </a>
                   ))}
                 </div>
               )}
@@ -178,33 +183,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
 
           {/* Action CTAs */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Admin CMS Access Button */}
-            <button
-              onClick={() => handleNavClick('/admin')}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold tracking-wide border transition-all ${
-                currentPath.startsWith('/admin')
-                  ? 'bg-forest-900 text-gold-300 border-forest-900 shadow-sm'
-                  : 'bg-white/80 text-forest-800 border-forest-200 hover:border-forest-600 hover:bg-forest-50'
-              }`}
-              title="Open Admin Content Management System"
-            >
-              <Sliders className="w-3.5 h-3.5 text-gold-500" />
-              <span className="hidden sm:inline">Admin CMS</span>
-            </button>
-
             {/* Direct Connect CTA */}
-            <button
-              onClick={() => handleNavClick('/contact')}
+            <a
+              href={'/contact'}
+              onClick={event => handleNavClick(event, '/contact')}
               className="flex items-center gap-1 px-4 py-2 rounded-lg text-xs font-bold tracking-wide uppercase bg-forest-800 text-ivory-100 hover:bg-forest-900 shadow-sm hover:shadow-subtle transition-all"
             >
               <span>Connect</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-gold-400" />
-            </button>
+            </a>
 
             {/* Mobile menu hamburger toggle */}
             <button
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-lg text-forest-900 hover:bg-ivory-300 transition-colors focus:outline-none"
+              className="xl:hidden p-2 rounded-lg text-forest-900 hover:bg-ivory-300 transition-colors"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -220,9 +213,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
             Navigation Menu
           </div>
           {allNavLinks.map((link) => (
-            <button
+            <a
               key={link.path}
-              onClick={() => handleNavClick(link.path)}
+              href={link.path}
+              onClick={event => handleNavClick(event, link.path)}
               className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                 isCurrentActive(link.path)
                   ? 'bg-forest-800 text-ivory-100 font-semibold'
@@ -233,21 +227,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
               {isCurrentActive(link.path) && (
                 <span className="w-2 h-2 rounded-full bg-gold-400"></span>
               )}
-            </button>
+            </a>
           ))}
-
-          <div className="pt-4 mt-3 border-t border-ivory-300 flex flex-col gap-2">
-            <button
-              onClick={() => handleNavClick('/admin')}
-              className="w-full text-left px-4 py-3 rounded-lg text-xs font-semibold tracking-wide bg-forest-900 text-gold-300 flex items-center justify-between"
-            >
-              <div className="flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-gold-400" />
-                <span>Open CMS Admin Panel</span>
-              </div>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       )}
     </header>

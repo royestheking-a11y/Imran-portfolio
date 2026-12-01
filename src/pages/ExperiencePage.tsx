@@ -26,7 +26,7 @@ export const ExperiencePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-ivory-200 py-12 md:py-20">
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeader
+        <SectionHeader as="h1"
           badge="Professional Track Record"
           title="Career experience & institutional leadership"
           subtitle="A dedicated career leading grassroots environmental movements, advising national policy platforms, and conducting climate research."

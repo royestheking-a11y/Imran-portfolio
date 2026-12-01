@@ -1,6 +1,6 @@
 # Imran Hossain — Climate Leadership & Innovation Portfolio & CMS
 
-A high-performance personal brand website and production Content Management System (CMS) designed for **Imran Hossain** — Climate Leader, President of Environmental Shapers Network (ESN), and United Nations Climate Delegate (COP27, COP28, UNGA 79).
+A high-performance personal portfolio and local content preview designed for **Imran Hossain** — Climate Leader, President of Environmental Shapers Network (ESN), and United Nations Climate Delegate (COP27, COP28, UNGA 79).
 
 Built in accordance with the **Complete A–Z Website Blueprint: Nature-Led Editorial Minimalism**.
 
@@ -34,29 +34,22 @@ Built in accordance with the **Complete A–Z Website Blueprint: Nature-Led Edit
 | **Leadership & Volunteering** | `/leadership-volunteering` | Volunteer for Bangladesh, Rongtuli Youth Foundation, UNICEF Youth Taskforce records. |
 | **Media & Publications** | `/media-publications` | Searchable policy briefs, keynote speeches, DW interviews, and opinion editorials. |
 | **Photo Gallery** | `/gallery` | Accessible documentary photo grid with categories and full-screen lightbox modal. |
-| **Contact & Collaborate** | `/contact` | Validated inquiry form with categorized dispatch options, delivering directly to the CMS inbox. |
-| **Admin CMS Panel** | `/admin` | Complete content studio to manage all sections, records, and inquiries live without touching code. |
+| **Contact & Collaborate** | `/contact` | Direct email link for speaking, partnerships, media, and research inquiries. |
+| **Admin CMS Panel** | `/admin` | Development-only content editor with browser-local storage. |
 
 ---
 
-## 🛠️ 3. The Admin CMS Dashboard (`/admin`)
+## 3. Editing and publishing
 
-The website includes an administrative dashboard that puts Imran in total control of his online presence:
+Open `http://127.0.0.1:5173/admin` while the development server is running. On the first visit, create a username and password. Use the same credentials on later visits, and use **Sign out** in the admin header to end your session. The account hash stays in the ignored `.portfolio-admin.local` file. Restarting the development server ends active sessions.
 
-1. **Dashboard Overview**: Instant bird’s-eye view of records, inquiries, and quick creation shortcuts.
-2. **Page Builder**: Reorder homepage sections (up/down), customize section headings, and toggle visibility.
-3. **About & Profile**: Edit headlines, bio narrative, mission, vision, and contact channels.
-4. **Experience Manager**: Add new positions, update descriptions, toggle active roles, and archive records.
-5. **Global Representation Manager**: Add international summits, delegation roles, dates, and negotiation highlights.
-6. **Projects & Impact Manager**: Publish field case studies, enter beneficiary numbers, and highlight partners.
-7. **Awards Manager**: Maintain verified distinctions, issuers, and credential links.
-8. **Education & Certifications**: Update degrees, thesis topics, and professional training certificates.
-9. **Media & Publications**: Publish new dispatches, policy briefs, and speeches.
-10. **Documentary Gallery**: Upload and organize photography into albums.
-11. **Collaboration Inbox**: Review incoming keynote and partnership requests, change status (`New`, `Read`, `Replied`, `Archived`), and manage correspondence.
-12. **Settings & JSON Backup**: Toggle top announcement banner, download a full JSON snapshot of all records for backup, or restore to default verified data.
+Edit profile content, homepage sections, impact metrics, all record collections, and site settings. Save changes to preview the draft in other tabs on the same browser origin.
 
----
+In **Site Settings & Backup**, use **Publish draft** to save the public content to `src/data/published.json`. Run `npm run build` and deploy `dist` when you are ready to make it live. The public build serves published content and excludes the admin editor. Keep the published JSON with the source if builds run elsewhere.
+
+Use the image pickers to upload JPEG, PNG, WebP, GIF, or AVIF files up to 10 MB. Save the record after the upload finishes. Uploaded files live in `public/uploads` and are copied into the production build. Keep that directory with the source and include it separately when backing up your images.
+
+Download a backup before resetting or restoring content. The backup can include archived inquiries. Publishing excludes inquiries, and new visitor inquiries go to the address configured in Site settings.
 
 ## 💻 4. Running Locally
 
@@ -74,3 +67,5 @@ npm run build
 ```
 
 The dev server will run on `http://localhost:5173/`.
+
+Deploy the generated `dist` directory on a static host that serves directory index files. Configure the host to serve `404.html` with HTTP status 404 for unknown paths.

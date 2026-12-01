@@ -16,7 +16,7 @@ export const LeadershipPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-ivory-200 py-12 md:py-20">
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeader
+        <SectionHeader as="h1"
           badge="Civic & Grassroots Stewardship"
           title="Leadership & community volunteering"
           subtitle="Mobilizing youth networks across Bangladesh for humanitarian disaster relief, educational equity, and children's climate rights."

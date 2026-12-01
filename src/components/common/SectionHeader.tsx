@@ -1,6 +1,7 @@
 import React from 'react';
 
 interface SectionHeaderProps {
+  as?: 'h1' | 'h2';
   badge?: string;
   title: string;
   subtitle?: string;
@@ -9,6 +10,7 @@ interface SectionHeaderProps {
 }
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
+  as: Heading = 'h2',
   badge,
   title,
   subtitle,
@@ -27,11 +29,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           {badge}
         </div>
       )}
-      <h2 className={`font-serif text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight leading-tight mb-4 ${
+      <Heading className={`font-serif text-3xl md:text-4xl lg:text-5xl font-normal tracking-tight leading-tight mb-4 ${
         dark ? 'text-ivory-100' : 'text-forest-900'
       }`}>
         {title}
-      </h2>
+      </Heading>
       {subtitle && (
         <p className={`text-base md:text-lg leading-relaxed ${
           dark ? 'text-sage-200/90' : 'text-charcoal-600'

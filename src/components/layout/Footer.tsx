@@ -16,7 +16,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ navigate }) => {
-  const { profile } = useCMS();
+  const { profile, settings } = useCMS();
+  const email = settings.contactEmail || profile.email;
 
   return (
     <footer className="bg-forest-950 text-ivory-200 border-t border-forest-900 pt-16 pb-12">
@@ -67,13 +68,13 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                 </svg>
               </a>
 
-              <a
-                href={`mailto:${profile.email}`}
+              {settings.enablePublicInquiries && <a
+                href={`mailto:${email}`}
                 className="w-9 h-9 rounded-full bg-forest-900 hover:bg-forest-800 border border-forest-700/60 flex items-center justify-center text-sage-200 hover:text-gold-300 transition-colors"
                 aria-label="Email Imran Hossain"
               >
                 <Mail className="w-4 h-4" />
-              </a>
+              </a>}
             </div>
           </div>
 
@@ -84,44 +85,44 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </h4>
             <ul className="space-y-2 text-sm text-sage-200/80">
               <li>
-                <button
-                  onClick={() => navigate('/about')}
+                <a
+                  href={'/about'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   About Imran
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/experience')}
+                <a
+                  href={'/experience'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Professional Career
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/global-representation')}
+                <a
+                  href={'/global-representation'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   UN & Global Summits
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/projects')}
+                <a
+                  href={'/projects'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Field Projects & Impact
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/awards-fellowships')}
+                <a
+                  href={'/awards-fellowships'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Awards & Fellowships
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -133,44 +134,44 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </h4>
             <ul className="space-y-2 text-sm text-sage-200/80">
               <li>
-                <button
-                  onClick={() => navigate('/education-training')}
+                <a
+                  href={'/education-training'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Education & Training
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/leadership-volunteering')}
+                <a
+                  href={'/leadership-volunteering'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Volunteering & ESN
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/media-publications')}
+                <a
+                  href={'/media-publications'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Media & Policy Briefs
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/gallery')}
+                <a
+                  href={'/gallery'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Photo Archives & Field
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/contact')}
+                <a
+                  href={'/contact'}
                   className="hover:text-gold-300 transition-colors"
                 >
                   Collaboration Inquiry
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -183,26 +184,26 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             <div className="space-y-3 text-sm text-sage-200/80">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                <span>Dhaka, Bangladesh</span>
+                <span>{profile.location}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                <a
-                  href={`mailto:${profile.email}`}
+                {settings.enablePublicInquiries && <a
+                  href={`mailto:${email}`}
                   className="hover:text-white transition-colors break-all"
                 >
-                  {profile.email}
-                </a>
+                  {email}
+                </a>}
               </div>
-              <div className="pt-2">
+              {import.meta.env.DEV && <div className="pt-2">
                 <button
                   onClick={() => navigate('/admin')}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-900 border border-forest-800 text-gold-300 hover:bg-forest-800 transition-colors"
                 >
                   <Sliders className="w-3.5 h-3.5" />
-                  <span>Admin CMS Panel</span>
+                  <span>Local CMS Preview</span>
                 </button>
-              </div>
+              </div>}
             </div>
           </div>
         </div>
@@ -210,12 +211,10 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
         {/* Bottom Credits & Legal */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-300/70">
           <div>
-            © {new Date().getFullYear()} Imran Hossain. All verified credentials, impact metrics, and documentation protected.
+            © {new Date().getFullYear()} {profile.name}.
           </div>
           <div className="flex items-center gap-6">
             <span>Climate Leadership & Innovation</span>
-            <span>•</span>
-            <span>Nature-Led Editorial Minimalism</span>
           </div>
         </div>
       </div>

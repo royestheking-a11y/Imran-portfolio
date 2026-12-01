@@ -19,9 +19,9 @@ export const AwardsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-ivory-200 py-12 md:py-20">
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <SectionHeader
+        <SectionHeader as="h1"
           badge="Distinctions & Fellowships"
-          title="Verified awards & global recognitions"
+          title="Awards & global recognitions"
           subtitle="Honors acknowledging pioneering environmental innovation, youth mobilization across Bangladesh, and multilateral climate leadership."
         />
 
@@ -29,7 +29,15 @@ export const AwardsPage: React.FC = () => {
           {awards.map(award => (
             <div
               key={award.id}
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedAward(award)}
+              onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setSelectedAward(award);
+                }
+              }}
               className="bg-white rounded-3xl p-7 border border-ivory-300 hover:border-gold-500 hover:shadow-elevated transition-luxury cursor-pointer group flex flex-col justify-between"
             >
               <div>

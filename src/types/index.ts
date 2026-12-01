@@ -6,6 +6,10 @@ export interface Profile {
   heroSubheadline: string;
   heroBgImage: string;
   bioShort: string;
+  aboutHeadline?: string;
+  aboutIntro?: string;
+  contactHeadline?: string;
+  contactIntro?: string;
   bioFull: string[];
   mission: string;
   vision: string;

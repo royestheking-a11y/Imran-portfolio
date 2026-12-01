@@ -1,0 +1,15 @@
+export const pageMetadata: Record<string, [string, string]> = {
+  '/': ['Imran Hossain | Climate Leadership and Policy', 'Explore Imran Hossain’s work on climate resilience, youth leadership, and international policy.'],
+  '/about': ['About Imran Hossain', 'Learn about Imran Hossain’s work in community climate resilience and multilateral policy.'],
+  '/experience': ['Professional Experience | Imran Hossain', 'Explore Imran Hossain’s professional roles and climate leadership experience.'],
+  '/global-representation': ['Global Representation | Imran Hossain', 'Browse climate summits, delegations, and speaking engagements.'],
+  '/projects': ['Climate Projects | Imran Hossain', 'Explore field projects in coastal adaptation, plastic pollution, and environmental education.'],
+  '/awards-fellowships': ['Awards and Fellowships | Imran Hossain', 'Browse awards, fellowships, and professional recognitions.'],
+  '/education-training': ['Education and Training | Imran Hossain', 'Review academic qualifications and professional training in climate and policy.'],
+  '/leadership-volunteering': ['Leadership and Volunteering | Imran Hossain', 'Explore work with youth-led organizations and community initiatives.'],
+  '/media-publications': ['Media and Publications | Imran Hossain', 'Browse policy briefs, speeches, interviews, and articles on climate action.'],
+  '/gallery': ['Photo Gallery | Imran Hossain', 'Browse the portfolio’s fieldwork and climate-event gallery.'],
+  '/contact': ['Contact | Imran Hossain', 'Contact Imran Hossain about speaking, media, research, and collaboration.'],
+  '/admin': ['Local CMS Preview | Imran Hossain', 'Local portfolio content preview.'],
+  '/404': ['Page Not Found | Imran Hossain', 'The requested portfolio page could not be found.'],
+};
