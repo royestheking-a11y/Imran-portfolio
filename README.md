@@ -45,7 +45,7 @@ Open `http://127.0.0.1:5173/admin` while the development server is running. On t
 
 Edit profile content, homepage sections, impact metrics, all record collections, and site settings. Save changes to preview the draft in other tabs on the same browser origin.
 
-In **Site Settings & Backup**, use **Publish draft** to save the public content to `src/data/published.json`. Run `npm run build` and deploy `dist` when you are ready to make it live. The public build serves published content and excludes the admin editor. Keep the published JSON with the source if builds run elsewhere.
+In **Site Settings & Backup**, use **Publish draft** to save the public content to `src/data/published.json`. Run `npm run build` and deploy `dist` when you are ready to make it live. Keep the published JSON with the source if builds run elsewhere. The hosted admin can also publish directly using Vercel Blob.
 
 Use the image pickers to upload JPEG, PNG, WebP, GIF, or AVIF files up to 10 MB. Save the record after the upload finishes. Uploaded files live in `public/uploads` and are copied into the production build. Keep that directory with the source and include it separately when backing up your images.
 
@@ -75,11 +75,17 @@ Deploy the generated `dist` directory on a static host that serves directory ind
 In Vercel, add a new project and import the GitHub repository
 `royestheking-a11y/Imran-portfolio`. Use the repository root and the `main` branch.
 The checked-in `vercel.json` sets the Vite preset, runs `npm ci` and
-`npm run build`, and serves `dist`. The showcase requires no environment variables.
+`npm run build`, and serves `dist`. The public showcase can run without environment variables. Hosted admin setup is described below.
 
-The public build includes HTML entry points for portfolio pages and individual
-project case studies, including direct links and page-specific share metadata.
-The admin editor and its sign-in, upload, and publishing endpoints run locally.
-To update the showcase, publish the draft locally, commit the resulting
-`src/data/published.json` and any newly referenced files in `public/uploads`,
-then push to the connected branch.
+The build includes direct links for portfolio pages, case studies, and the admin. The public pages can use the checked-in content while hosted storage is being configured.
+
+### Hosted admin setup
+
+1. In the Vercel project’s **Storage** settings, create and connect a **Private Blob** store to **Production**. This supplies `BLOB_READ_WRITE_TOKEN`. Keep preview deployments on a separate store or leave editing disabled there.
+2. Under **Settings → Environment Variables**, add these server-side values for **Production**:
+   - `PORTFOLIO_ADMIN_USERNAME` (for example, `imran-admin`).
+   - `PORTFOLIO_ADMIN_PASSWORD` (use a fresh, randomly generated password of at least 16 characters).
+   - `PORTFOLIO_SESSION_SECRET` (use a separate random value of at least 32 characters, for example generated with `openssl rand -hex 32`).
+3. Redeploy, then open `/admin` on the deployed site. Use **Publish Draft** under **Site Settings & Backup** to update the live site without a new deployment.
+
+Hosted drafts are saved in the current browser until published. Published content and uploaded images persist in Vercel Blob. Hosted uploads accept images up to 4 MB. After importing a local backup, commit any referenced local images to `public/uploads` or re-upload them through the hosted editor. The inquiry archive stays in the browser.

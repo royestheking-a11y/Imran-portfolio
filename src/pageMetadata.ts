@@ -10,6 +10,6 @@ export const pageMetadata: Record<string, [string, string]> = {
   '/media-publications': ['Media and Publications | Imran Hossain', 'Browse policy briefs, speeches, interviews, and articles on climate action.'],
   '/gallery': ['Photo Gallery | Imran Hossain', 'Browse the portfolio’s fieldwork and climate-event gallery.'],
   '/contact': ['Contact | Imran Hossain', 'Contact Imran Hossain about speaking, media, research, and collaboration.'],
-  '/admin': ['Local CMS Preview | Imran Hossain', 'Local portfolio content preview.'],
+  '/admin': ['Portfolio Admin | Imran Hossain', 'Sign in to manage the portfolio.'],
   '/404': ['Page Not Found | Imran Hossain', 'The requested portfolio page could not be found.'],
 };

@@ -17,7 +17,7 @@ const GalleryPage = lazy(() => import('./pages/GalleryPage').then(module => ({ d
 const ContactPage = lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
 
 // Admin CMS Studio
-const AdminAccess = import.meta.env.DEV ? lazy(() => import('./pages/admin/AdminAccess').then(module => ({ default: module.AdminAccess }))) : null;
+const AdminAccess = lazy(() => import('./pages/admin/AdminAccess').then(module => ({ default: module.AdminAccess })));
 
 import { pageMetadata } from './pageMetadata';
 import { projectMetadata, projectPath } from './projectRoutes';
@@ -46,7 +46,7 @@ export const AppContent: React.FC = () => {
     document.getElementById('main-content')?.focus({ preventScroll: true });
   };
 
-  const { projects, settings } = useCMS();
+  const { projects, settings, contentLoading } = useCMS();
   const project = currentPath.startsWith('/projects/')
     ? projects.find(candidate => projectPath(candidate) === currentPath)
     : undefined;
@@ -61,11 +61,12 @@ export const AppContent: React.FC = () => {
 
   const renderRoute = () => {
     // Admin CMS Route
-    if (AdminAccess && currentPath === '/admin') {
+    if (currentPath === '/admin') {
       return <AdminAccess navigate={navigate} />;
     }
 
     if (project) return <ProjectDetailPage project={project} />;
+    if (contentLoading && currentPath.startsWith('/projects/')) return <p role="status" className="p-8">Loading project…</p>;
 
     switch (currentPath) {
       case '/':
@@ -103,7 +104,7 @@ export const AppContent: React.FC = () => {
     }
   };
 
-  const isAdmin = Boolean(AdminAccess && currentPath === '/admin');
+  const isAdmin = currentPath === '/admin';
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-charcoal-800 bg-ivory-200">

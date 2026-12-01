@@ -16,19 +16,8 @@ const escapeHtml = (value: string) => value
   .replaceAll('>', '&gt;');
 
 import { createAdminAuth, isLocalAdminRequest } from './server/adminAuth';
+import { matchesImageSignature } from './server/imageSignature';
 const maxSnapshotBytes = 2 * 1024 * 1024;
-
-function matchesImageSignature(data: Buffer, mime: string) {
-  switch (mime) {
-    case 'image/jpeg': return data.length >= 4 && data.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]));
-    case 'image/png': return data.length >= 24 && data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-    case 'image/webp': return data.length >= 16 && data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP';
-    case 'image/gif': return data.length >= 13 && ['GIF87a', 'GIF89a'].includes(data.toString('ascii', 0, 6));
-    case 'image/avif': return data.length >= 16 && data.toString('ascii', 4, 8) === 'ftyp'
-      && ['avif', 'avis'].includes(data.toString('ascii', 8, 12));
-    default: return false;
-  }
-}
 
 export default defineConfig({
   server: {
@@ -143,7 +132,6 @@ export default defineConfig({
           }
 
           for (const [path, [title, description]] of Object.entries(pages)) {
-            if (path === '/admin') continue;
 
             const pageTitle = escapeHtml(title);
             const pageDescription = escapeHtml(description);
@@ -155,7 +143,7 @@ export default defineConfig({
                 `<meta property="og:title" content="${pageTitle}" />`,
                 `<meta property="og:description" content="${pageDescription}" />`,
                 '<meta name="twitter:card" content="summary" />',
-                ...(path === '/404' ? ['<meta name="robots" content="noindex" />'] : []),
+                ...(path === '/404' || path === '/admin' ? ['<meta name="robots" content="noindex" />'] : []),
               ].join('\n    '));
 
             if (path === '/') {

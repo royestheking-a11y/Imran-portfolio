@@ -5,5 +5,50 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/__portfolio/auth/session",
+      "destination": "/api/portfolio?action=session"
+    },
+    {
+      "source": "/__portfolio/auth/login",
+      "destination": "/api/portfolio?action=login"
+    },
+    {
+      "source": "/__portfolio/auth/logout",
+      "destination": "/api/portfolio?action=logout"
+    },
+    {
+      "source": "/__portfolio/content",
+      "destination": "/api/portfolio?action=content"
+    },
+    {
+      "source": "/__portfolio/upload-image",
+      "destination": "/api/portfolio?action=upload-image"
+    },
+    {
+      "source": "/__portfolio/publish",
+      "destination": "/api/portfolio?action=publish"
+    },
+    {
+      "source": "/__portfolio/images/:name",
+      "destination": "/api/portfolio?action=image&name=:name"
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/projects"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type SyntheticEvent } from 'react';
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { AdminDashboard } from './AdminDashboard';
-import { useCMS } from '../../context/CMSContext';
+import { CMSProvider, useCMS } from '../../context/CMSContext';
 
 type Session = { user: string | null; needsSetup: boolean };
 type AuthResponse = Partial<Session> & { error?: string };
@@ -23,7 +23,7 @@ function restoreFallbackImage(event: SyntheticEvent<HTMLImageElement>, fallback:
 }
 
 export function AdminAccess({ navigate }: { navigate: (path: string) => void }) {
-  const { profile } = useCMS();
+  const { profile, contentLoading, contentError } = useCMS();
   const portrait = profile.secondaryPortraitUrl || '/aboutme.avif';
   const delegationPhoto = profile.heroBgImage || '/cover.avif';
   const [session, setSession] = useState<Session | null>(null);
@@ -46,9 +46,9 @@ export function AdminAccess({ navigate }: { navigate: (path: string) => void }) 
         if (!active || version !== requestVersion.current) return;
         setSession(result);
         setServiceError('');
-      } catch {
+      } catch (error) {
         if (active && version === requestVersion.current) {
-          setServiceError('Could not reach the local admin service. Reload the page to try again.');
+          setServiceError(error instanceof Error ? error.message : 'Could not reach the admin service.');
         }
       }
     };
@@ -105,7 +105,11 @@ export function AdminAccess({ navigate }: { navigate: (path: string) => void }) 
   }
 
   if (session?.user) {
-    return <AdminDashboard navigate={navigate} username={session.user} logout={() => changeSession('logout')} logoutPending={pending} authError={error || serviceError} />;
+    const dashboard = <AdminDashboard navigate={navigate} username={session.user} logout={() => changeSession('logout')} logoutPending={pending} authError={error || serviceError} />;
+    if (import.meta.env.DEV) return dashboard;
+    if (contentLoading) return <p role="status" className="p-8">Loading portfolio content…</p>;
+    if (contentError) return <p role="alert" className="p-8">Could not load portfolio storage. Refresh to try again.</p>;
+    return <CMSProvider hostedDraft>{dashboard}</CMSProvider>;
   }
 
   return (

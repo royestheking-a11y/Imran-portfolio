@@ -1,5 +1,8 @@
 import { useId, useRef, useState, type ChangeEvent } from 'react';
-import { imageExtensions, maxImageBytes } from '../../data/imageUpload';
+import { imageExtensions, maxHostedImageBytes, maxImageBytes } from '../../data/imageUpload';
+
+const uploadLimit = import.meta.env.PROD ? maxHostedImageBytes : maxImageBytes;
+const uploadLimitMB = uploadLimit / (1024 * 1024);
 
 export function ImageUploadField({ label, value, onChange }: {
   label: string;
@@ -24,8 +27,8 @@ export function ImageUploadField({ label, value, onChange }: {
       setError('Choose a JPEG, PNG, WebP, GIF, or AVIF image.');
       return;
     }
-    if (!file.size || file.size > maxImageBytes) {
-      setError('Choose an image smaller than 10 MB.');
+    if (!file.size || file.size > uploadLimit) {
+      setError(`Choose an image up to ${uploadLimitMB} MB.`);
       return;
     }
 
@@ -54,7 +57,7 @@ export function ImageUploadField({ label, value, onChange }: {
       <input id={id} type="file" accept={Object.keys(imageExtensions).join(',')} onChange={upload} disabled={uploading}
         className="block w-full text-xs text-charcoal-600 file:mr-3 file:rounded-lg file:border-0 file:bg-forest-800 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white" />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="text-charcoal-600">Up to 10 MB</span>
+        <span className="text-charcoal-600">Up to {uploadLimitMB} MB</span>
         {value && <button type="button" disabled={uploading} className="text-red-800 underline" onClick={() => {
           onChange('');
           setMessage('');

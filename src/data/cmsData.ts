@@ -24,6 +24,12 @@ export const defaultContent = {
 
 export type PublicContent = typeof defaultContent;
 
+export function pickPublicContent(content: PublicContent): PublicContent {
+  return Object.fromEntries(
+    (Object.keys(defaultContent) as (keyof PublicContent)[]).map(key => [key, content[key]])
+  ) as PublicContent;
+}
+
 export const isSiteUrl = (value: string) =>
   !value || /^(?:https?:\/\/[^\s]+|\/(?![\\/])[^\s]*|#[\w-]+)$/i.test(value);
 

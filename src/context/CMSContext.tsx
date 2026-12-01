@@ -1,11 +1,18 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { defaultContent, isPublicContent, type PublicContent } from '../data/cmsData';
+import { defaultContent, isPublicContent, pickPublicContent, type PublicContent } from '../data/cmsData';
 import publishedSnapshot from '../data/published.json';
 import type { ContactInquiry } from '../types';
 
 const published: PublicContent = isPublicContent(publishedSnapshot) ? publishedSnapshot : defaultContent;
 type Draft = PublicContent & { inquiries: ContactInquiry[] };
-type CMSContextType = Draft & { saveDraft: (update: Partial<Draft>) => void };
+type CMSContextType = Draft & {
+  saveDraft: (update: Partial<Draft>) => void;
+  publishVersion: string | null;
+  updatePublishVersion: (version: string | null) => void;
+  resetHostedDraft: () => Draft;
+  contentLoading: boolean;
+  contentError: boolean;
+};
 
 const CMSContext = createContext<CMSContextType | undefined>(undefined);
 const draftKey = 'imran_cms_draft';
@@ -60,30 +67,104 @@ function readInquiries(value: object): ContactInquiry[] {
   return entries.filter(item => item && keys.every(key => typeof item[key] === 'string'));
 }
 
-export function CMSProvider({ children }: { children: ReactNode }) {
-  const [draft, setDraft] = useState(loadDraft);
+const hostedDraftKey = 'imran_cms_hosted_draft';
+
+function readHostedDraft() {
+  try {
+    const saved = readJSON(localStorage.getItem(hostedDraftKey));
+    return saved && isPublicContent(saved.draft)
+      && (saved.version === null || typeof saved.version === 'string')
+      ? { draft: { ...saved.draft, inquiries: readInquiries(saved.draft) }, version: saved.version as string | null }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export function CMSProvider({ children, hostedDraft = false }: { children: ReactNode; hostedDraft?: boolean }) {
+  const parent = useContext(CMSContext);
+  const source = hostedDraft && parent ? { ...pickPublicContent(parent), inquiries: [] } : { ...published, inquiries: [] };
+  const [saved] = useState(() => hostedDraft ? readHostedDraft() : null);
+  const [draft, setDraft] = useState<Draft>(() => saved?.draft ?? (hostedDraft ? source : loadDraft()));
+  const [publishVersion, setPublishVersion] = useState<string | null>(() => saved ? saved.version : parent?.publishVersion ?? null);
+  const [contentLoading, setContentLoading] = useState(import.meta.env.PROD && !hostedDraft);
+  const [contentError, setContentError] = useState(false);
 
   useEffect(() => {
-    if (!import.meta.env.DEV) return;
+    if (import.meta.env.DEV || hostedDraft) return;
+    const controller = new AbortController();
+    const refresh = async () => {
+      try {
+        const response = await fetch('/__portfolio/content', { signal: controller.signal, cache: 'no-store' });
+        if (!response.ok) throw new Error('Hosted content unavailable.');
+        const { content, version } = await response.json();
+        if (controller.signal.aborted) return;
+        if (content !== null && !isPublicContent(content)) throw new Error('Invalid hosted content.');
+        setDraft({ ...(content ?? published), inquiries: [] });
+        setPublishVersion(typeof version === 'string' ? version : null);
+        setContentError(false);
+      } catch {
+        if (!controller.signal.aborted) setContentError(true);
+      } finally {
+        if (!controller.signal.aborted) setContentLoading(false);
+      }
+    };
+    void refresh();
+    window.addEventListener('portfolio:published', refresh);
+    return () => {
+      controller.abort();
+      window.removeEventListener('portfolio:published', refresh);
+    };
+  }, [hostedDraft]);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV && !hostedDraft) return;
     const sync = (event: StorageEvent) => {
-      if (event.key !== draftKey || !event.newValue) return;
-      const next = readJSON(event.newValue);
-      if (!isPublicContent(next)) return;
-      setDraft({ ...next, inquiries: readInquiries(next) });
+      if (hostedDraft && event.key === hostedDraftKey) {
+        const next = readHostedDraft();
+        if (next) {
+          setDraft(next.draft);
+          setPublishVersion(next.version);
+        }
+      } else if (import.meta.env.DEV && event.key === draftKey && event.newValue) {
+        const next = readJSON(event.newValue);
+        if (isPublicContent(next)) setDraft({ ...next, inquiries: readInquiries(next) });
+      }
     };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
-  }, []);
+  }, [hostedDraft]);
 
   const saveDraft = (update: Partial<Draft>) => {
-    const latest = loadDraft();
-    const next = { ...latest, ...update, inquiries: readInquiries(update.inquiries === undefined ? latest : update) };
+    const current = hostedDraft ? readHostedDraft() : null;
+    const latest = hostedDraft ? current?.draft ?? draft : loadDraft();
+    const next: Draft = { ...latest, ...update, inquiries: readInquiries(update.inquiries === undefined ? latest : update) };
     if (!isPublicContent(next)) throw new Error('The content has invalid fields or duplicate project URLs. Check the changes and try again.');
-    localStorage.setItem(draftKey, JSON.stringify(next));
-    setDraft(next);
+    if (hostedDraft) {
+      localStorage.setItem(hostedDraftKey, JSON.stringify({ draft: next, version: current ? current.version : publishVersion }));
+    } else if (import.meta.env.DEV) {
+      localStorage.setItem(draftKey, JSON.stringify(next));
+    }
+    setDraft({ ...next, inquiries: readInquiries(next) });
   };
 
-  return <CMSContext.Provider value={{ ...draft, saveDraft }}>{children}</CMSContext.Provider>;
+  const updatePublishVersion = (version: string | null) => {
+    if (!hostedDraft) return;
+    localStorage.setItem(hostedDraftKey, JSON.stringify({ draft: readHostedDraft()?.draft ?? draft, version }));
+    setPublishVersion(version);
+    window.dispatchEvent(new Event('portfolio:published'));
+  };
+
+  const resetHostedDraft = () => {
+    if (!hostedDraft || !parent || parent.contentError) throw new Error('Could not load the live portfolio. Refresh the page and try again.');
+    const data = { ...pickPublicContent(parent), inquiries: draft.inquiries };
+    localStorage.setItem(hostedDraftKey, JSON.stringify({ draft: data, version: parent.publishVersion }));
+    setDraft(data);
+    setPublishVersion(parent.publishVersion);
+    return data;
+  };
+
+  return <CMSContext.Provider value={{ ...draft, saveDraft, publishVersion, updatePublishVersion, resetHostedDraft, contentLoading, contentError }}>{children}</CMSContext.Provider>;
 }
 
 export function useCMS() {

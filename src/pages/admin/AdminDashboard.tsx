@@ -61,7 +61,7 @@ interface AdminDashboardProps {
 }
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate, username, logout, logoutPending, authError }) => {
-  const { saveDraft, inquiries, ...content } = useCMS();
+  const { saveDraft, inquiries, publishVersion, updatePublishVersion, resetHostedDraft, contentLoading, contentError, ...content } = useCMS();
   const {
     profile, metrics, experiences, engagements, projects, awards, education, training,
     leadership, publications, gallery, sections, settings,
@@ -146,11 +146,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate, userna
     try {
       const response = await fetch('/__portfolio/publish', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Portfolio-Action': 'publish' },
+        headers: { 'Content-Type': 'application/json', 'X-Portfolio-Action': 'publish', ...(publishVersion ? { 'If-Match': publishVersion } : {}) },
         body: JSON.stringify(content),
       });
       if (!response.ok) throw new Error(await response.text());
-      triggerSuccess('Draft published to this workspace. Build and deploy to update the live site.');
+      if (import.meta.env.PROD) {
+        const { version } = await response.json();
+        updatePublishVersion(version);
+        triggerSuccess('Changes published to the live portfolio.');
+      } else {
+        triggerSuccess('Draft published to this workspace. Build and deploy to update the live site.');
+      }
     } catch (error) {
       setError(error instanceof Error ? error.message : 'Could not publish changes.');
     } finally {
@@ -1420,7 +1426,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate, userna
                 <button className="rounded-xl bg-forest-800 px-5 py-2.5 text-xs font-semibold text-white disabled:opacity-50" onClick={publish} disabled={publishing}>
                   {publishing ? 'Publishing…' : 'Publish Draft'}
                 </button>
-                <p className="text-xs text-charcoal-600">Publishing saves public content for the next production build. Inquiries stay in the local archive.</p>
+                <p className="text-xs text-charcoal-600">
+                  {import.meta.env.PROD ? 'Publishing updates the live portfolio. Inquiries stay in this browser.' : 'Publishing saves public content for the next production build. Inquiries stay in the local archive.'}
+                </p>
+                {import.meta.env.PROD && <button className="block text-xs font-semibold text-forest-800 underline" onClick={() => setPendingDelete({
+                  title: 'Replace this browser’s draft with the live portfolio?',
+                  action: () => {
+                    const live = resetHostedDraft();
+                    setProfileForm(live.profile);
+                    setSettingsForm(live.settings);
+                    triggerSuccess('Loaded the live portfolio.');
+                  },
+                })}>Load Live Content</button>}
                 {backup && <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span>Replace the local draft with this backup?</span>
                   <button className="rounded-lg bg-forest-800 px-3 py-2 font-semibold text-white" onClick={() => run(() => {
