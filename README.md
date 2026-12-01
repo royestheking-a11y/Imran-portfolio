@@ -69,3 +69,17 @@ npm run build
 The dev server will run on `http://localhost:5173/`.
 
 Deploy the generated `dist` directory on a static host that serves directory index files. Configure the host to serve `404.html` with HTTP status 404 for unknown paths.
+
+## 5. Deploying the showcase on Vercel
+
+In Vercel, add a new project and import the GitHub repository
+`royestheking-a11y/Imran-portfolio`. Use the repository root and the `main` branch.
+The checked-in `vercel.json` sets the Vite preset, runs `npm ci` and
+`npm run build`, and serves `dist`. The showcase requires no environment variables.
+
+The public build includes HTML entry points for portfolio pages and individual
+project case studies, including direct links and page-specific share metadata.
+The admin editor and its sign-in, upload, and publishing endpoints run locally.
+To update the showcase, publish the draft locally, commit the resulting
+`src/data/published.json` and any newly referenced files in `public/uploads`,
+then push to the connected branch.
